@@ -29,6 +29,7 @@ menu_fix3.php
 ffagent_import.php
 add_headers.php
 add_headers.ps1
+check_encoding.ps1
 
 # Debug-Tools (Server-Tokens, interne Tools)
 debug-tool/
