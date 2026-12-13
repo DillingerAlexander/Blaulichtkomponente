@@ -15,6 +15,7 @@ namespace Blaulicht\Component\Blaulicht\Administrator\View\Fahrzeuge;
 
 defined('_JEXEC') or die;
 
+use Blaulicht\Component\Blaulicht\Administrator\Helper\OptionenToolbarHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Toolbar\ToolbarHelper;
@@ -46,5 +47,6 @@ class HtmlView extends BaseHtmlView
             ToolbarHelper::unpublish('fahrzeuge.unpublish', 'JTOOLBAR_UNPUBLISH', true);
         }
         ToolbarHelper::deleteList('', 'fahrzeuge.delete');
+        OptionenToolbarHelper::add($user);
     }
 }

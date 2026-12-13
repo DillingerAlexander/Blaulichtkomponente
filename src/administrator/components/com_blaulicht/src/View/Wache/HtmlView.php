@@ -32,14 +32,10 @@ class HtmlView extends BaseHtmlView
         $this->item = $model->getItem();
 
         $wa = $this->document->getWebAssetManager();
+        $wa->getRegistry()->addExtensionRegistryFile('com_blaulicht');
         $wa->useScript('keepalive')
-           ->useScript('form.validate');
-
-        $this->document->addScript(
-            \Joomla\CMS\Uri\Uri::root() . 'media/com_blaulicht/js/wache-edit.js',
-            ['version' => 'auto'],
-            ['defer' => true]
-        );
+           ->useScript('form.validate')
+           ->useScript('com_blaulicht.wache-edit');
 
         $this->addToolbar();
 

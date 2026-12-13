@@ -1,12 +1,20 @@
 {
   "$schema": "https://developer.joomla.org/schemas/json-schema/web_assets.json",
   "name": "com_blaulicht",
-  "version": "1.0.0",
+  "version": "1.0.3",
   "assets": [
     {
       "name": "com_blaulicht.licensecheck",
       "type": "script",
-      "uri": "com_blaulicht/js/licensecheck.js",
+      "uri": "com_blaulicht/licensecheck.js",
+      "attributes": {
+        "defer": true
+      }
+    },
+    {
+      "name": "com_blaulicht.wache-edit",
+      "type": "script",
+      "uri": "com_blaulicht/wache-edit.js",
       "attributes": {
         "defer": true
       }

@@ -95,9 +95,14 @@ final class LicenseService
         // API aufrufen
         $info = self::callApi($key);
 
-        // Ergebnis cachen (auch bei Fehler kurz — 5min — um Spam zu vermeiden)
-        $ttl = $info->networkError ? 300 : self::CACHE_TTL;
-        self::toCache($cacheKey, $info, $ttl);
+        // Gültige Lizenzen 24h cachen, Netzwerkfehler 5 Minuten (kein Dauer-Timeout
+        // bei jedem Seitenaufruf). Ungültige Ergebnisse NICHT cachen: Sonst bleibt
+        // ein frisch aktivierter Schlüssel bis zum Cache-Ablauf "ungültig".
+        if ($info->networkError) {
+            self::toCache($cacheKey, $info, 300);
+        } elseif ($info->valid) {
+            self::toCache($cacheKey, $info, self::CACHE_TTL);
+        }
 
         return $info;
     }
@@ -160,6 +165,8 @@ final class LicenseService
         try {
             $cache = Factory::getCache('com_blaulicht', 'output');
             $cache->setCaching(true);
+            // Joomla rechnet die Lebensdauer in Minuten
+            $cache->setLifeTime(max(1, intdiv($ttl, 60)));
             $cache->store(serialize($info), $key);
         } catch (\Throwable) {}
     }

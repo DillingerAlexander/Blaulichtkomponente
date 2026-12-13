@@ -15,6 +15,7 @@ namespace Blaulicht\Component\Blaulicht\Administrator\View\Kategorien;
 
 defined('_JEXEC') or die;
 
+use Blaulicht\Component\Blaulicht\Administrator\Helper\OptionenToolbarHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Toolbar\ToolbarHelper;
@@ -55,5 +56,6 @@ class HtmlView extends BaseHtmlView
         }
 
         ToolbarHelper::deleteList('', 'kategorien.delete');
+        OptionenToolbarHelper::add($user);
     }
 }

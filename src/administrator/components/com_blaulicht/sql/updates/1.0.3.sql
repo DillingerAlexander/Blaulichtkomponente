@@ -1,0 +1,4 @@
+-- com_blaulicht 1.0.3 — keine Schemaänderung.
+-- Ab dieser Version heißen Update-Dateien "x.y.z.sql" (siehe script.php).
+-- Neue Schemaänderungen: neue Datei mit der Versionsnummer des Releases anlegen,
+-- SQL muss auf MySQL 8 und MariaDB laufen (kein "ADD COLUMN IF NOT EXISTS").

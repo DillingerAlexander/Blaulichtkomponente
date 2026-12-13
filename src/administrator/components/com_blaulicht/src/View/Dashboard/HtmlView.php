@@ -15,6 +15,7 @@ namespace Blaulicht\Component\Blaulicht\Administrator\View\Dashboard;
 
 defined('_JEXEC') or die;
 
+use Blaulicht\Component\Blaulicht\Administrator\Helper\OptionenToolbarHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Toolbar\ToolbarHelper;
@@ -37,6 +38,7 @@ class HtmlView extends BaseHtmlView
         $this->joomlaTarget = $this->getJoomlaTarget();
 
         ToolbarHelper::title(Text::_('COM_BLAULICHT_DASHBOARD_TITLE'), 'fire');
+        OptionenToolbarHelper::add($this->getCurrentUser());
 
         parent::display($tpl);
     }
