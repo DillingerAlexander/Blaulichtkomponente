@@ -15,6 +15,7 @@ namespace Blaulicht\Component\Blaulicht\Administrator\View\Einsaetze;
 
 defined('_JEXEC') or die;
 
+use Blaulicht\Component\Blaulicht\Administrator\Helper\OptionenToolbarHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Toolbar\ToolbarHelper;
@@ -82,8 +83,6 @@ class HtmlView extends BaseHtmlView
             ToolbarHelper::deleteList('', 'einsaetze.delete');
         }
 
-        if ($user->authorise('core.admin', 'com_blaulicht')) {
-            ToolbarHelper::preferences('com_blaulicht');
-        }
+        OptionenToolbarHelper::add($user);
     }
 }

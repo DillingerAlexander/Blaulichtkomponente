@@ -15,6 +15,7 @@ namespace Blaulicht\Component\Blaulicht\Administrator\View\Einsatzarten;
 
 defined('_JEXEC') or die;
 
+use Blaulicht\Component\Blaulicht\Administrator\Helper\OptionenToolbarHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Toolbar\ToolbarHelper;
@@ -48,5 +49,6 @@ class HtmlView extends BaseHtmlView
             ToolbarHelper::unpublish('einsatzarten.unpublish', 'JTOOLBAR_UNPUBLISH', true);
         }
         ToolbarHelper::deleteList('', 'einsatzarten.delete');
+        OptionenToolbarHelper::add($user);
     }
 }
