@@ -7,8 +7,8 @@
     <authorUrl>https://www.blaulichtkomponente.de</authorUrl>
     <copyright>Copyright (C) 2026 Alexander Dillinger. All rights reserved.</copyright>
     <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
-    <creationDate>2026-03</creationDate>
-    <version>1.0.2</version>
+    <creationDate>2026-12</creationDate>
+    <version>1.0.3</version>
     <description>Einsatzberichts-Komponente für Joomla 5/6. Verwaltet und veröffentlicht Einsatzberichte für Feuerwehr, THW, Rettungsdienst und weitere Hilfsorganisationen. Enthält com_blaulicht, mod_blaulicht_last und mod_blaulicht_statistik.</description>
     <php_minimum>8.2</php_minimum>
     <targetplatform name="joomla" version="5.*"/>

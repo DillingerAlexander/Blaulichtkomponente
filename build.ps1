@@ -128,9 +128,21 @@ function New-ComponentManifest([string]$JoomlaTarget) {
     $phpMin = if ($JoomlaTarget -eq 'j5') { '8.1' } else { '8.2' }
     $xml.extension.php_minimum = $phpMin
 
+    # updateserver auf den passenden ARS-Stream setzen (wie beim Paket)
+    Set-UpdateServer $xml $JoomlaTarget
+
     $tmp = [System.IO.Path]::GetTempFileName() -replace '\.tmp$', '.xml'
     $xml.Save($tmp)
     return $tmp
+}
+
+# ARS-Update-Streams: j5 = id 2, j6 = id 1
+function Set-UpdateServer([xml]$Xml, [string]$JoomlaTarget) {
+    $serverNode = $Xml.extension.updateservers.server
+    if ($serverNode) {
+        $arsId = if ($JoomlaTarget -eq 'j5') { '2' } else { '1' }
+        $serverNode.InnerText = "https://blaulichtkomponente.de/index.php?option=com_ars&view=update&task=stream&format=xml&id=$arsId"
+    }
 }
 
 function New-PackageManifest([string]$JoomlaTarget) {
@@ -157,12 +169,11 @@ function New-PackageManifest([string]$JoomlaTarget) {
     # name anpassen
     $xml.extension.name = "pkg_blaulicht_$JoomlaTarget"
 
-    # updateserver anpassen (ARS-Streams: j5=id=2, j6=id=1)
-    $serverNode = $xml.extension.updateservers.server
-    if ($serverNode) {
-        $arsId = if ($JoomlaTarget -eq 'j5') { '2' } else { '1' }
-        $serverNode.InnerText = "https://blaulichtkomponente.de/index.php?option=com_ars&view=update&task=stream&format=xml&id=$arsId"
-    }
+    # Paketversion = Komponentenversion. Weicht sie ab, bietet Joomla das
+    # Update nach der Installation endlos erneut an (Issue #8).
+    $xml.extension.version = $Version
+
+    Set-UpdateServer $xml $JoomlaTarget
 
     $tmp = [System.IO.Path]::GetTempFileName() -replace '\.tmp$', '.xml'
     $xml.Save($tmp)
@@ -183,6 +194,9 @@ try {
     Copy-Tree (Join-Path $SrcDir 'components\com_blaulicht')              (Join-Path $TempComp 'components\com_blaulicht')
     Copy-Tree (Join-Path $SrcDir 'api\components\com_blaulicht')          (Join-Path $TempComp 'api\components\com_blaulicht')
     Copy-Tree (Join-Path $SrcDir 'media\com_blaulicht')                   (Join-Path $TempComp 'media\com_blaulicht')
+
+    # Installer-Skript gehoert wie das Manifest ins ZIP-Root
+    Copy-Item (Join-Path $SrcDir 'administrator\components\com_blaulicht\script.php') (Join-Path $TempComp 'script.php') -Force
 
     # Module-ZIPs (gleich fuer J5 und J6)
     $ModLastZip = Join-Path $DistDir 'mod_blaulicht_last.zip'

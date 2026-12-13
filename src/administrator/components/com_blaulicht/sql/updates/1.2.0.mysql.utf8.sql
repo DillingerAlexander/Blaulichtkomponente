@@ -1,1 +1,0 @@
--- com_blaulicht 1.2.0 — In install.mysql.utf8.sql konsolidiert (einsatzart_id in kategorien)
