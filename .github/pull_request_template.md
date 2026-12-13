@@ -17,3 +17,4 @@ Fixes #<!-- Issue-Nummer -->
 - [ ] Neue Texte in `de-DE` und `en-GB` Sprachdateien
 - [ ] Schemaänderungen als Update-Skript in `sql/updates/` und in `install.mysql.utf8.sql`
 - [ ] Keine Zugangsdaten, Server-Adressen oder Debug-Skripte enthalten
+- [ ] KI war an dieser Änderung beteiligt (bitte ehrlich ankreuzen, das ist ausdrücklich erlaubt)

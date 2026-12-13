@@ -3,6 +3,18 @@
 Danke, dass du helfen willst! Ob Fehlermeldung, Übersetzung oder Code: Jeder Beitrag hilft den
 Wehren und Organisationen, die die Komponente nutzen.
 
+## Ein KI-basiertes Projekt
+
+Die Blaulicht Komponente ist vollständig mit Künstlicher Intelligenz entstanden. Code, Analysen und
+Issues wurden mit KI erstellt; der Maintainer steuert das Projekt, testet und entscheidet über
+Veröffentlichungen. Für dich heißt das:
+
+- **Menschliche Reviews sind besonders wertvoll.** Wenn du PHP und Joomla kennst, schau gern
+  kritisch in den Code, auch ohne eigene Änderung. Auffälligkeiten bitte als Issue melden.
+- **Du darfst selbst KI nutzen.** Teste deine Änderungen aber vor dem Einreichen auf einer echten
+  Joomla-Installation und kreuze im Pull Request an, dass KI beteiligt war.
+- **Du bleibst verantwortlich** für das, was du einreichst, egal ob von Hand oder mit KI geschrieben.
+
 ## Fehler melden und Wünsche äußern
 
 - **Fehler:** [Neues Issue → „Fehler melden“](../../issues/new/choose). Bitte immer Joomla-, PHP- und
@@ -43,8 +55,12 @@ vendor/bin/phpunit tests/
 vendor/bin/phpcs --standard=Joomla src/
 ```
 
-Installierbare Pakete baust du mit `build.ps1` (Windows) bzw. `build.sh` (Linux/macOS);
-die ZIPs landen in `dist/`.
+Installierbare Pakete baust du mit `build.ps1` (Windows PowerShell 5.1, oder PowerShell 7 unter
+Linux/macOS). Die ZIPs für Joomla 5 und 6 landen in `dist/`. `build.sh` ist veraltet und baut nur
+die Komponente ohne Mediendateien und Module — bitte nicht für Test-Pakete verwenden.
+
+Schemaänderungen kommen als neue Datei `sql/updates/<version>.sql` dazu, z. B. `1.0.4.sql`
+(nicht mehr `*.mysql.utf8.sql`).
 
 ## Coding-Regeln
 

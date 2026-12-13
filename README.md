@@ -6,6 +6,14 @@ Konzept der früheren Einsatzkomponente (com_einsatzkomponente).
 
 Website, Downloads und Forum: [blaulichtkomponente.de](https://www.blaulichtkomponente.de)
 
+> **🤖 Hinweis: Dieses Projekt ist KI-basiert.**
+> Die Blaulicht Komponente ist vollständig mit Künstlicher Intelligenz entstanden: Code, Fehleranalysen
+> und Issues wurden mit KI erstellt. Der Maintainer gibt die Richtung vor, testet die Ergebnisse auf
+> echten Joomla-Seiten und entscheidet, was veröffentlicht wird.
+> KI macht Fehler, manchmal andere als ein Mensch. Tests, Fehlermeldungen und ein kritischer Blick
+> von Joomla- und PHP-Kundigen sind deshalb besonders wertvoll. Wie du dabei hilfst, steht unter
+> [Mitmachen](#mitmachen).
+
 ## Features
 
 - Einsatzverwaltung mit Alarm- und Endezeit, Einsatzart, Kategorie/Alarmstichwort, Fahrzeugen und Wachen
