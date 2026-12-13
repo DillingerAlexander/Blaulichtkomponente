@@ -22,7 +22,9 @@
 
     <!-- Media-Dateien -->
     <media folder="media/com_blaulicht" destination="com_blaulicht">
+        <filename>joomla.asset.json</filename>
         <folder>images</folder>
+        <folder>js</folder>
     </media>
     <languages folder="components/com_blaulicht/language">
         <language tag="de-DE">de-DE/com_blaulicht.ini</language>
