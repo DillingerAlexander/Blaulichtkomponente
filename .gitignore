@@ -52,3 +52,6 @@ build_licenseserver.ps1
 # Windows
 Thumbs.db
 desktop.ini
+
+# Interne Projektplanung
+PROJEKTPLAN.md
