@@ -15,6 +15,7 @@ namespace Blaulicht\Component\Blaulicht\Administrator\Model;
 
 defined('_JEXEC') or die;
 
+use Blaulicht\Component\Blaulicht\Administrator\Helper\BildHelper;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Form\Form;
 use Joomla\CMS\MVC\Model\AdminModel;
@@ -333,8 +334,9 @@ class EinsatzModel extends AdminModel
         }
 
         try {
-            $this->processImage($target, $target, $maxBreite, $maxHoehe, $qualitaet);
-            $this->processImage($target, $thumbPath, $thumbB, $thumbH, $qualitaet);
+            // Erst das Originalbild ausrichten und skalieren, dann daraus das Thumbnail
+            BildHelper::verarbeiten($target, $target, $maxBreite, $maxHoehe, $qualitaet);
+            BildHelper::verarbeiten($target, $thumbPath, $thumbB, $thumbH, $qualitaet);
         } catch (\Exception $e) {
             if (!is_file($thumbPath)) {
                 @copy($target, $thumbPath);
@@ -396,61 +398,5 @@ class EinsatzModel extends AdminModel
             ->bind(':bid', $bildId, ParameterType::INTEGER);
 
         $db->setQuery($q)->execute();
-    }
-
-    private function processImage(string $srcPath, string $destPath, int $maxW, int $maxH, int $quality): void
-    {
-        if (!function_exists('imagecreatefromjpeg')) {
-            return;
-        }
-
-        $info = getimagesize($srcPath);
-
-        if ($info === false) {
-            return;
-        }
-
-        [$origW, $origH, $type] = $info;
-
-        $src = match($type) {
-            IMAGETYPE_JPEG => imagecreatefromjpeg($srcPath),
-            IMAGETYPE_PNG  => imagecreatefrompng($srcPath),
-            IMAGETYPE_WEBP => function_exists('imagecreatefromwebp') ? imagecreatefromwebp($srcPath) : false,
-            IMAGETYPE_GIF  => imagecreatefromgif($srcPath),
-            default        => false,
-        };
-
-        if ($src === false) {
-            return;
-        }
-
-        $ratio = min($maxW / $origW, $maxH / $origH, 1.0);
-        $newW  = max(1, (int) round($origW * $ratio));
-        $newH  = max(1, (int) round($origH * $ratio));
-
-        $dst = imagecreatetruecolor($newW, $newH);
-
-        if ($type === IMAGETYPE_PNG) {
-            imagealphablending($dst, false);
-            imagesavealpha($dst, true);
-            $transparent = imagecolorallocatealpha($dst, 255, 255, 255, 127);
-            imagefilledrectangle($dst, 0, 0, $newW, $newH, $transparent);
-        } else {
-            $white = imagecolorallocate($dst, 255, 255, 255);
-            imagefill($dst, 0, 0, $white);
-        }
-
-        imagecopyresampled($dst, $src, 0, 0, 0, 0, $newW, $newH, $origW, $origH);
-
-        match($type) {
-            IMAGETYPE_JPEG => imagejpeg($dst, $destPath, $quality),
-            IMAGETYPE_PNG  => imagepng($dst, $destPath, (int) min(9, (int) round((100 - $quality) / 11))),
-            IMAGETYPE_WEBP => function_exists('imagewebp') ? imagewebp($dst, $destPath, $quality) : imagejpeg($dst, $destPath, $quality),
-            IMAGETYPE_GIF  => imagegif($dst, $destPath),
-            default        => null,
-        };
-
-        imagedestroy($src);
-        imagedestroy($dst);
     }
 }
