@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="currentColor">
+  <!-- Hydraulikschere / THL-Symbol -->
+  <!-- Schere links -->
+  <rect x="8" y="30" width="22" height="6" rx="3" transform="rotate(-45 19 33)"/>
+  <circle cx="12" cy="38" r="6" fill="none" stroke="currentColor" stroke-width="4"/>
+  <!-- Schere rechts -->
+  <rect x="34" y="30" width="22" height="6" rx="3" transform="rotate(45 45 33)"/>
+  <circle cx="52" cy="38" r="6" fill="none" stroke="currentColor" stroke-width="4"/>
+  <!-- Mitte -->
+  <circle cx="32" cy="28" r="5"/>
+  <!-- Spreizer oben -->
+  <rect x="29" y="8" width="6" height="20" rx="3"/>
+</svg>

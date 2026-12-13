@@ -1,0 +1,1 @@
+-- com_blaulicht 1.1.0 — In install.mysql.utf8.sql konsolidiert (Wachen-Tabellen)

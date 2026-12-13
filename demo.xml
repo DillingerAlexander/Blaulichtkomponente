@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MP-FEUER ELS Schnittstelle V 2016.4Copyright 2016 MP-SOFT-4-U GmbH -->
+<Einsaetze version="2016.4" xmlns="http://mpsoft4u.de/ns/2016/els-mpfeuer">
+  <Einsatz id="c00125e9-cf0b-4ea4-b08b-cf5656a1edf6">
+    <Allgemein>
+      <Kategorie>Brand</Kategorie>
+      <Zeit_Von>2026-03-24T17:19:23</Zeit_Von>
+      <Zeit_Bis>2026-03-24T17:51:54</Zeit_Bis>
+      <Leitstellen_Nr>B 1.2 260324 515</Leitstellen_Nr>
+      <Alarmgeber>Leitstelle</Alarmgeber>
+      <Alarmstichwort>B BMA 3 B1730</Alarmstichwort>
+      <Einsatz_Art>Meldeanlage Brandmeldeanlage 3</Einsatz_Art>
+      <Erlaeuterung>12019056-01: Feuermelder</Erlaeuterung>
+      <Einsatzort>
+        <Strasse>Spitalfeldstraße 11</Strasse>
+        <PLZ>86899</PLZ>
+        <Ort>Landsberg am Lech</Ort>
+        <Objekt_Name>1.2.3 LL Berufliche Schulen Landsberg am Lech (BMA)</Objekt_Name>
+      </Einsatzort>
+    </Allgemein>
+    <Tagebuch>
+      <Eintrag>
+        <Kategorie>Alarmierung</Kategorie>
+        <Kommunikationsweg>Funk</Kommunikationsweg>
+        <Zeit>2026-03-24T17:19:23</Zeit>
+        <Empfaenger>26034</Empfaenger>
+      </Eintrag>
+      <Eintrag>
+        <Kategorie>Alarmierung</Kategorie>
+        <Kommunikationsweg>Sonstiges</Kommunikationsweg>
+        <Zeit>2026-03-24T17:19:25</Zeit>
+        <Empfaenger>K464-26034</Empfaenger>
+      </Eintrag>
+      <Eintrag>
+        <Kategorie>Alarmierung</Kategorie>
+        <Kommunikationsweg>Sonstiges</Kommunikationsweg>
+        <Zeit>2026-03-24T17:19:25</Zeit>
+        <Empfaenger>K464-26036</Empfaenger>
+      </Eintrag>
+      <Eintrag>
+        <Kategorie>Alarmierung</Kategorie>
+        <Kommunikationsweg>Sonstiges</Kommunikationsweg>
+        <Zeit>2026-03-24T17:19:25</Zeit>
+        <Empfaenger>K464-26039</Empfaenger>
+      </Eintrag>
+      <Eintrag>
+        <Kategorie>Alarmierung</Kategorie>
+        <Kommunikationsweg>Sonstiges</Kommunikationsweg>
+        <Zeit>2026-03-24T17:19:25</Zeit>
+        <Empfaenger>Florian Landsberg*</Empfaenger>
+      </Eintrag>
+      <Eintrag>
+        <Kategorie>Alarmierung</Kategorie>
+        <Kommunikationsweg>Funk</Kommunikationsweg>
+        <Zeit>2026-03-24T17:19:29</Zeit>
+        <Empfaenger>26036</Empfaenger>
+      </Eintrag>
+      <Eintrag>
+        <Kategorie>Alarmierung</Kategorie>
+        <Kommunikationsweg>Funk</Kommunikationsweg>
+        <Zeit>2026-03-24T17:19:34</Zeit>
+        <Empfaenger>26039</Empfaenger>
+      </Eintrag>
+      <Eintrag>
+        <Kategorie>Alarmierung</Kategorie>
+        <Kommunikationsweg>Funk</Kommunikationsweg>
+        <Zeit>2026-03-24T17:19:40</Zeit>
+        <Empfaenger>26335</Empfaenger>
+      </Eintrag>
+    </Tagebuch>
+    <Fahrzeuge>
+      <Fahrzeug>
+        <FMS_ID>LL 1</FMS_ID>
+        <Bezeichnung>SBI</Bezeichnung>
+        <Kennzeichen>SBI/Kdt.</Kennzeichen>
+        <Zeit_AUS>2026-03-24T17:24:48</Zeit_AUS>
+        <Zeit_EIN>2026-03-24T17:51:54</Zeit_EIN>
+      </Fahrzeug>
+      <Fahrzeug>
+        <FMS_ID>LL 10/1</FMS_ID>
+        <Bezeichnung>KdoW </Bezeichnung>
+        <Kennzeichen>LL-ST 106</Kennzeichen>
+        <Zeit_AUS>2026-03-24T17:24:48</Zeit_AUS>
+        <Zeit_EIN>2026-03-24T17:47:58</Zeit_EIN>
+      </Fahrzeug>
+      <Fahrzeug>
+        <FMS_ID>LL 30/1</FMS_ID>
+        <Bezeichnung>DLA(K) 23/12</Bezeichnung>
+        <Kennzeichen>LL-ST 3001</Kennzeichen>
+        <Zeit_AUS>2026-03-24T17:28:58</Zeit_AUS>
+        <Zeit_EIN>2026-03-24T17:51:54</Zeit_EIN>
+      </Fahrzeug>
+      <Fahrzeug>
+        <FMS_ID>LL 40/2</FMS_ID>
+        <Bezeichnung>HLF 20</Bezeichnung>
+        <Kennzeichen>LL ST 4002</Kennzeichen>
+        <Zeit_AUS>2026-03-24T17:28:32</Zeit_AUS>
+        <Zeit_EIN>2026-03-24T17:47:30</Zeit_EIN>
+      </Fahrzeug>
+    </Fahrzeuge>
+    <Personal>
+      <Person>
+        <Vorname>Alexander</Vorname>
+        <Nachname>Beinhofer</Nachname>
+        <Zeit_Von>2026-03-24T17:19:23</Zeit_Von>
+        <Zeit_Bis>2026-03-24T17:51:54</Zeit_Bis>
+      </Person>
+      <Person>
+        <Vorname>Kathrin</Vorname>
+        <Nachname>Elstner</Nachname>
+        <Zeit_Von>2026-03-24T17:19:23</Zeit_Von>
+        <Zeit_Bis>2026-03-24T17:51:54</Zeit_Bis>
+      </Person>
+      <Person>
+        <Vorname>Julian</Vorname>
+        <Nachname>Joschenak</Nachname>
+        <Zeit_Von>2026-03-24T17:19:23</Zeit_Von>
+        <Zeit_Bis>2026-03-24T17:51:54</Zeit_Bis>
+      </Person>
+      <Person>
+        <Vorname>Daniel</Vorname>
+        <Nachname>Jung</Nachname>
+        <Zeit_Von>2026-03-24T17:19:23</Zeit_Von>
+        <Zeit_Bis>2026-03-24T17:51:54</Zeit_Bis>
+      </Person>
+      <Person>
+        <Vorname>Noah</Vorname>
+        <Nachname>Jörgensen</Nachname>
+        <Zeit_Von>2026-03-24T17:19:23</Zeit_Von>
+        <Zeit_Bis>2026-03-24T17:51:54</Zeit_Bis>
+      </Person>
+      <Person>
+        <Vorname>Lukas</Vorname>
+        <Nachname>Kößler</Nachname>
+        <Zeit_Von>2026-03-24T17:19:23</Zeit_Von>
+        <Zeit_Bis>2026-03-24T17:51:54</Zeit_Bis>
+      </Person>
+      <Person>
+        <Vorname>Marc</Vorname>
+        <Nachname>Leupolt</Nachname>
+        <Zeit_Von>2026-03-24T17:19:23</Zeit_Von>
+        <Zeit_Bis>2026-03-24T17:51:54</Zeit_Bis>
+      </Person>
+      <Person>
+        <Vorname>Volkmar</Vorname>
+        <Nachname>Mühlberger</Nachname>
+        <Zeit_Von>2026-03-24T17:19:23</Zeit_Von>
+        <Zeit_Bis>2026-03-24T17:51:54</Zeit_Bis>
+      </Person>
+      <Person>
+        <Vorname>Markus</Vorname>
+        <Nachname>Obermayer</Nachname>
+        <Zeit_Von>2026-03-24T17:19:23</Zeit_Von>
+        <Zeit_Bis>2026-03-24T17:51:54</Zeit_Bis>
+      </Person>
+      <Person>
+        <Vorname>Michael</Vorname>
+        <Nachname>Prax</Nachname>
+        <Zeit_Von>2026-03-24T17:19:23</Zeit_Von>
+        <Zeit_Bis>2026-03-24T17:51:54</Zeit_Bis>
+      </Person>
+      <Person>
+        <Vorname>Amelie</Vorname>
+        <Nachname>Zibell</Nachname>
+        <Zeit_Von>2026-03-24T17:19:23</Zeit_Von>
+        <Zeit_Bis>2026-03-24T17:51:54</Zeit_Bis>
+      </Person>
+    </Personal>
+    <Sonstige_EK>
+      <Einsatzkraft>
+        <Bezeichnung>FL Landsberg</Bezeichnung>
+        <Zeit_Von>2026-03-24T17:19:23</Zeit_Von>
+        <Zeit_Bis>2026-03-24T17:51:54</Zeit_Bis>
+      </Einsatzkraft>
+      <Einsatzkraft>
+        <Bezeichnung>FL Landsberg 1</Bezeichnung>
+        <Zeit_Von>2026-03-24T17:19:23</Zeit_Von>
+        <Zeit_Bis>2026-03-24T17:51:54</Zeit_Bis>
+      </Einsatzkraft>
+    </Sonstige_EK>
+    <Abteilung_Nr>001</Abteilung_Nr>
+  </Einsatz>
+</Einsaetze>

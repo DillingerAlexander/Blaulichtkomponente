@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<form>
+    <fields name="filter">
+        <field
+            name="search"
+            type="search"
+            label="COM_BLAULICHT_FILTER_SEARCH_LABEL"
+            hint="JSEARCH_FILTER"
+        />
+        <field
+            name="einsatzart_id"
+            type="sql"
+            label="COM_BLAULICHT_EINSATZ_FIELD_ART"
+            query="SELECT id, name FROM #__blaulicht_einsatzarten WHERE state = 1 ORDER BY name ASC"
+            key_field="id"
+            value_field="name"
+            header="COM_BLAULICHT_SITE_FILTER_ALL_TYPES"
+            onchange="this.form.submit();"
+            class="form-select form-select-sm"
+        />
+        <field
+            name="state"
+            type="status"
+            label="JSTATUS"
+            onchange="this.form.submit();"
+        />
+    </fields>
+    <fields name="list">
+        <field
+            name="limit"
+            type="limitbox"
+            label="JGLOBAL_LIST_LIMIT"
+            default="25"
+            onchange="this.form.submit();"
+        />
+    </fields>
+</form>

@@ -1,0 +1,53 @@
+# Deployment-Skripte mit Zugangsdaten (FTP-Passwörter)
+deploy.ps1
+upload_einsatz_form.ps1
+upload_frontend.ps1
+upload_kategorien.ps1
+upload_menu_fix.ps1
+upload_seed.ps1
+upload_v120.ps1
+upload_v121.ps1
+
+# Build-Outputs
+dist/
+
+# Joomla-Paket temporär
+*.zip
+
+# PHP-Dependencies
+vendor/
+
+# IDE
+.vscode/
+.idea/
+
+# Debug-Skripte (nicht für Produktion/Repo)
+mc_debug.php
+menu_fix.php
+menu_fix2.php
+menu_fix3.php
+ffagent_import.php
+add_headers.php
+add_headers.ps1
+
+# Debug-Tools (Server-Tokens, interne Tools)
+debug-tool/
+
+# License-Server (intern)
+license-server/
+
+# Claude Code (komplett)
+.claude/
+
+# Projektdokumentation intern
+CLAUDE.md
+agents/
+marketing/
+
+# Build-Skripte intern
+build_blklicense.ps1
+build_licenseserver.ps1
+
+# Windows
+Thumbs.db
+desktop.ini

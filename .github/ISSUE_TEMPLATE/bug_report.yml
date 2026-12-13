@@ -1,0 +1,62 @@
+name: Fehler melden
+description: Etwas funktioniert nicht wie erwartet
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Danke für deine Meldung! Sicherheitslücken bitte **nicht** hier melden, sondern wie in SECURITY.md beschrieben.
+  - type: textarea
+    id: beschreibung
+    attributes:
+      label: Was ist passiert?
+      description: Kurze Beschreibung des Fehlers. Was hast du stattdessen erwartet?
+    validations:
+      required: true
+  - type: textarea
+    id: schritte
+    attributes:
+      label: Schritte zum Nachstellen
+      placeholder: |
+        1. Backend → Blaulicht → Einsätze öffnen
+        2. Auf … klicken
+        3. Fehler erscheint
+    validations:
+      required: true
+  - type: textarea
+    id: fehlermeldung
+    attributes:
+      label: Fehlermeldung
+      description: Wörtlich einfügen (Joomla → Globale Konfiguration → Server → „Fehler berichten“ auf Maximum stellen).
+      render: text
+  - type: input
+    id: komponente
+    attributes:
+      label: Version der Blaulicht Komponente
+      placeholder: z. B. 1.0.2
+    validations:
+      required: true
+  - type: input
+    id: joomla
+    attributes:
+      label: Joomla-Version
+      placeholder: z. B. 6.0.1
+    validations:
+      required: true
+  - type: input
+    id: php
+    attributes:
+      label: PHP- und Datenbank-Version
+      placeholder: z. B. PHP 8.3, MariaDB 10.11
+  - type: dropdown
+    id: bereich
+    attributes:
+      label: Bereich
+      options:
+        - Backend
+        - Frontend
+        - Migration aus der Einsatzkomponente
+        - Installation / Update
+        - Modul
+        - Import (FFagent u. a.)
+        - Sonstiges

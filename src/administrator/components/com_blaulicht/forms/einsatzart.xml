@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<form>
+    <fieldset name="details">
+
+        <field
+            name="name"
+            type="text"
+            label="COM_BLAULICHT_EINSATZART_FIELD_NAME_LABEL"
+            required="true"
+            maxlength="100"
+            class="form-control"
+            filter="string"
+        />
+
+        <field
+            name="farbe"
+            type="color"
+            label="COM_BLAULICHT_EINSATZART_FIELD_FARBE_LABEL"
+            required="false"
+            class="form-control"
+            filter="string"
+            default="#cc0000"
+        />
+
+        <field
+            name="icon"
+            type="list"
+            label="COM_BLAULICHT_EINSATZART_FIELD_ICON_LABEL"
+            required="false"
+            class="form-select"
+            filter="string"
+        >
+            <option value="">COM_BLAULICHT_EINSATZART_ICON_NONE</option>
+            <option value="brand">COM_BLAULICHT_EINSATZART_ICON_BRAND</option>
+            <option value="thl">COM_BLAULICHT_EINSATZART_ICON_THL</option>
+            <option value="rd">COM_BLAULICHT_EINSATZART_ICON_RD</option>
+            <option value="gefahrstoff">COM_BLAULICHT_EINSATZART_ICON_GEFAHRSTOFF</option>
+        </field>
+
+        <field
+            name="ordering"
+            type="number"
+            label="JFIELD_ORDERING_LABEL"
+            required="false"
+            class="form-control"
+            filter="int"
+            default="0"
+        />
+
+        <field
+            name="state"
+            type="list"
+            label="JSTATUS"
+            required="false"
+            filter="int"
+            class="form-select"
+            default="1"
+        >
+            <option value="1">JPUBLISHED</option>
+            <option value="0">JUNPUBLISHED</option>
+        </field>
+
+        <field
+            name="id"
+            type="hidden"
+            filter="int"
+        />
+
+    </fieldset>
+</form>

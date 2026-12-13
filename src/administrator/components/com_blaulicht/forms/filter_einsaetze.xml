@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<form>
+    <fields name="filter">
+        <field
+            name="search"
+            type="search"
+            label="COM_BLAULICHT_FILTER_SEARCH_LABEL"
+            hint="JSEARCH_FILTER"
+        />
+        <field
+            name="state"
+            type="status"
+            label="JSTATUS"
+            onchange="this.form.submit();"
+        />
+    </fields>
+    <fields name="list">
+        <field
+            name="fullordering"
+            type="list"
+            label="JGLOBAL_SORT_BY"
+            default="a.datum_alarm DESC"
+            onchange="this.form.submit();"
+        >
+            <option value="a.datum_alarm DESC">COM_BLAULICHT_EINSATZ_FIELD_DATUM_ALARM_LABEL</option>
+            <option value="a.datum_alarm ASC">COM_BLAULICHT_EINSATZ_FIELD_DATUM_ALARM_LABEL</option>
+            <option value="a.titel ASC">COM_BLAULICHT_EINSATZ_FIELD_TITEL_LABEL</option>
+            <option value="a.titel DESC">COM_BLAULICHT_EINSATZ_FIELD_TITEL_LABEL</option>
+        </field>
+        <field
+            name="limit"
+            type="limitbox"
+            label="JGLOBAL_LIST_LIMIT"
+            default="25"
+            onchange="this.form.submit();"
+        />
+    </fields>
+</form>

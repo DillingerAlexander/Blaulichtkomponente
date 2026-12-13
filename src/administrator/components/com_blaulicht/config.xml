@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config>
+    <fields name="params">
+
+        <fieldset name="license" label="COM_BLAULICHT_CONFIG_FIELDSET_LICENSE"
+                  addfieldprefix="Blaulicht\Component\Blaulicht\Administrator\Field">
+
+            <field
+                name="license_key"
+                type="Licensekey"
+                label="COM_BLAULICHT_CONFIG_LICENSE_KEY_LABEL"
+                description="COM_BLAULICHT_CONFIG_LICENSE_KEY_DESC"
+                default=""
+                filter="string"
+                size="40"
+            />
+
+        </fieldset>
+
+        <fieldset name="map" label="COM_BLAULICHT_CONFIG_FIELDSET_MAP">
+
+            <field
+                name="map_provider"
+                type="list"
+                label="COM_BLAULICHT_CONFIG_MAP_PROVIDER_LABEL"
+                description="COM_BLAULICHT_CONFIG_MAP_PROVIDER_DESC"
+                default="osm"
+                class="form-select"
+            >
+                <option value="osm">COM_BLAULICHT_CONFIG_MAP_PROVIDER_OSM</option>
+                <option value="google">COM_BLAULICHT_CONFIG_MAP_PROVIDER_GOOGLE</option>
+            </field>
+
+            <field
+                name="googlemaps_api_key"
+                type="text"
+                label="COM_BLAULICHT_CONFIG_GOOGLEMAPS_KEY_LABEL"
+                description="COM_BLAULICHT_CONFIG_GOOGLEMAPS_KEY_DESC"
+                default=""
+                class="form-control"
+                filter="string"
+            />
+
+        </fieldset>
+
+        <fieldset name="station" label="COM_BLAULICHT_CONFIG_FIELDSET_STATION">
+
+            <field
+                name="station_name"
+                type="text"
+                label="COM_BLAULICHT_CONFIG_STATION_NAME_LABEL"
+                description="COM_BLAULICHT_CONFIG_STATION_NAME_DESC"
+                default=""
+                maxlength="100"
+                class="form-control"
+                filter="string"
+            />
+
+            <field
+                name="station_lat"
+                type="number"
+                label="COM_BLAULICHT_CONFIG_STATION_LAT_LABEL"
+                description="COM_BLAULICHT_CONFIG_STATION_LAT_DESC"
+                default=""
+                step="0.0000001"
+                min="-90"
+                max="90"
+                class="form-control"
+                filter="float"
+            />
+
+            <field
+                name="station_lng"
+                type="number"
+                label="COM_BLAULICHT_CONFIG_STATION_LNG_LABEL"
+                description="COM_BLAULICHT_CONFIG_STATION_LNG_DESC"
+                default=""
+                step="0.0000001"
+                min="-180"
+                max="180"
+                class="form-control"
+                filter="float"
+            />
+
+            <field
+                name="station_marker_color"
+                type="color"
+                label="COM_BLAULICHT_CONFIG_STATION_COLOR_LABEL"
+                description="COM_BLAULICHT_CONFIG_STATION_COLOR_DESC"
+                default="#0000cc"
+                class="form-control"
+                filter="string"
+            />
+
+        </fieldset>
+
+        <fieldset name="content" label="COM_BLAULICHT_CONFIG_FIELDSET_CONTENT">
+
+            <field
+                name="disclaimer_text"
+                type="textarea"
+                label="COM_BLAULICHT_CONFIG_DISCLAIMER_LABEL"
+                description="COM_BLAULICHT_CONFIG_DISCLAIMER_DESC"
+                default=""
+                rows="6"
+                class="form-control"
+                filter="raw"
+            />
+
+        </fieldset>
+
+        <fieldset name="bilder" label="COM_BLAULICHT_CONFIG_FIELDSET_BILDER">
+
+            <field
+                name="bild_max_breite"
+                type="number"
+                label="COM_BLAULICHT_CONFIG_BILD_MAX_BREITE_LABEL"
+                description="COM_BLAULICHT_CONFIG_BILD_MAX_BREITE_DESC"
+                default="1920"
+                min="400"
+                max="4096"
+                step="1"
+                class="form-control"
+                filter="integer"
+            />
+
+            <field
+                name="bild_max_hoehe"
+                type="number"
+                label="COM_BLAULICHT_CONFIG_BILD_MAX_HOEHE_LABEL"
+                description="COM_BLAULICHT_CONFIG_BILD_MAX_HOEHE_DESC"
+                default="1440"
+                min="300"
+                max="4096"
+                step="1"
+                class="form-control"
+                filter="integer"
+            />
+
+            <field
+                name="bild_jpeg_qualitaet"
+                type="number"
+                label="COM_BLAULICHT_CONFIG_BILD_QUALITAET_LABEL"
+                description="COM_BLAULICHT_CONFIG_BILD_QUALITAET_DESC"
+                default="82"
+                min="40"
+                max="100"
+                step="1"
+                class="form-control"
+                filter="integer"
+            />
+
+            <field
+                name="bild_thumb_breite"
+                type="number"
+                label="COM_BLAULICHT_CONFIG_BILD_THUMB_BREITE_LABEL"
+                description="COM_BLAULICHT_CONFIG_BILD_THUMB_BREITE_DESC"
+                default="600"
+                min="100"
+                max="1200"
+                step="1"
+                class="form-control"
+                filter="integer"
+            />
+
+            <field
+                name="bild_thumb_hoehe"
+                type="number"
+                label="COM_BLAULICHT_CONFIG_BILD_THUMB_HOEHE_LABEL"
+                description="COM_BLAULICHT_CONFIG_BILD_THUMB_HOEHE_DESC"
+                default="450"
+                min="100"
+                max="900"
+                step="1"
+                class="form-control"
+                filter="integer"
+            />
+
+        </fieldset>
+
+        <fieldset name="detail" label="COM_BLAULICHT_CONFIG_FIELDSET_DETAIL">
+
+            <field
+                name="detailansicht_aufrufe_anzeigen"
+                type="radio"
+                label="COM_BLAULICHT_CONFIG_DETAIL_AUFRUFE_LABEL"
+                description="COM_BLAULICHT_CONFIG_DETAIL_AUFRUFE_DESC"
+                default="0"
+                class="btn-group btn-group-yesno"
+            >
+                <option value="1">JYES</option>
+                <option value="0">JNO</option>
+            </field>
+
+        </fieldset>
+
+        <fieldset name="liste" label="COM_BLAULICHT_CONFIG_FIELDSET_LISTE">
+
+            <field
+                name="liste_kurzbericht_anzeigen"
+                type="radio"
+                label="COM_BLAULICHT_CONFIG_LISTE_KURZBERICHT_LABEL"
+                description="COM_BLAULICHT_CONFIG_LISTE_KURZBERICHT_DESC"
+                default="1"
+                class="btn-group btn-group-yesno"
+            >
+                <option value="1">JYES</option>
+                <option value="0">JNO</option>
+            </field>
+
+            <field
+                name="liste_bild_anzeigen"
+                type="radio"
+                label="COM_BLAULICHT_CONFIG_LISTE_BILD_LABEL"
+                description="COM_BLAULICHT_CONFIG_LISTE_BILD_DESC"
+                default="0"
+                class="btn-group btn-group-yesno"
+            >
+                <option value="1">JYES</option>
+                <option value="0">JNO</option>
+            </field>
+
+            <field
+                name="liste_bild_breite"
+                type="number"
+                label="COM_BLAULICHT_CONFIG_LISTE_BILD_BREITE_LABEL"
+                description="COM_BLAULICHT_CONFIG_LISTE_BILD_BREITE_DESC"
+                default="80"
+                min="40"
+                max="300"
+                step="1"
+                class="form-control"
+                filter="integer"
+                showon="liste_bild_anzeigen:1"
+            />
+
+        </fieldset>
+
+    </fields>
+</config>

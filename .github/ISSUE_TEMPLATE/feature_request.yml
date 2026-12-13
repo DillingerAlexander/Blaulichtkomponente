@@ -1,0 +1,28 @@
+name: Feature-Wunsch
+description: Idee für eine neue Funktion oder Verbesserung
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Welches Problem soll gelöst werden?
+      description: Beschreibe die Situation aus Sicht eurer Wehr/Organisation.
+    validations:
+      required: true
+  - type: textarea
+    id: loesung
+    attributes:
+      label: Wie stellst du dir die Lösung vor?
+    validations:
+      required: true
+  - type: textarea
+    id: alternativen
+    attributes:
+      label: Alternativen / Workarounds
+      description: Wie behelft ihr euch bisher?
+  - type: checkboxes
+    id: mithilfe
+    attributes:
+      label: Mithilfe
+      options:
+        - label: Ich kann bei der Umsetzung oder beim Testen helfen

@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="module" client="site" method="upgrade">
+    <name>MOD_BLAULICHT_LAST</name>
+    <author>Alexander Dillinger</author>
+    <authorEmail>info@blaulichtkomponente.de</authorEmail>
+    <authorUrl>https://www.blaulichtkomponente.de</authorUrl>
+    <copyright>Copyright (C) 2026 Alexander Dillinger. All rights reserved.</copyright>
+    <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+    <creationDate>2026-03</creationDate>
+    <version>1.0.0</version>
+    <description>MOD_BLAULICHT_LAST_DESC</description>
+    <php_minimum>8.2</php_minimum>
+    <targetplatform name="joomla" version="5.*"/>
+    <targetplatform name="joomla" version="6.*"/>
+
+    <namespace path="src">Blaulicht\Module\BlaulichtLast</namespace>
+
+    <files>
+        <filename module="mod_blaulicht_last">mod_blaulicht_last.php</filename>
+        <folder>src</folder>
+        <folder>tmpl</folder>
+        <folder>language</folder>
+    </files>
+
+    <languages>
+        <language tag="de-DE">language/de-DE/de-DE.mod_blaulicht_last.ini</language>
+    </languages>
+
+    <config>
+        <fields name="params">
+
+            <fieldset name="basic">
+
+                <field
+                    name="anzahl"
+                    type="number"
+                    label="MOD_BLAULICHT_LAST_ANZAHL_LABEL"
+                    description="MOD_BLAULICHT_LAST_ANZAHL_DESC"
+                    default="5"
+                    min="1"
+                    max="50"
+                    step="1"
+                    filter="integer"
+                    class="form-control"
+                />
+
+                <field
+                    name="einsatzart_farbe"
+                    type="radio"
+                    label="MOD_BLAULICHT_LAST_FARBE_LABEL"
+                    description="MOD_BLAULICHT_LAST_FARBE_DESC"
+                    default="1"
+                    class="btn-group btn-group-yesno"
+                >
+                    <option value="1">JYES</option>
+                    <option value="0">JNO</option>
+                </field>
+
+                <field
+                    name="weiterlesen_text"
+                    type="text"
+                    label="MOD_BLAULICHT_LAST_WEITERLESEN_LABEL"
+                    description="MOD_BLAULICHT_LAST_WEITERLESEN_DESC"
+                    default="weiterlesen"
+                    maxlength="50"
+                    filter="string"
+                    class="form-control"
+                />
+
+                <field
+                    name="einsatzort_zusatz"
+                    type="text"
+                    label="MOD_BLAULICHT_LAST_ORTSZUSATZ_LABEL"
+                    description="MOD_BLAULICHT_LAST_ORTSZUSATZ_DESC"
+                    default=""
+                    maxlength="100"
+                    filter="string"
+                    class="form-control"
+                />
+
+                <field
+                    name="einsatzart_id"
+                    type="sql"
+                    label="MOD_BLAULICHT_LAST_EINSATZART_LABEL"
+                    description="MOD_BLAULICHT_LAST_EINSATZART_DESC"
+                    query="SELECT id, name FROM #__blaulicht_einsatzarten WHERE state = 1 ORDER BY ordering ASC"
+                    key_field="id"
+                    value_field="name"
+                    default="0"
+                    class="form-select"
+                >
+                    <option value="0">MOD_BLAULICHT_LAST_ALLE_EINSATZARTEN</option>
+                </field>
+
+                <field
+                    name="einsatzort_anzeigen"
+                    type="radio"
+                    label="MOD_BLAULICHT_LAST_ORT_LABEL"
+                    description="MOD_BLAULICHT_LAST_ORT_DESC"
+                    default="1"
+                    class="btn-group btn-group-yesno"
+                >
+                    <option value="1">JYES</option>
+                    <option value="0">JNO</option>
+                </field>
+
+            </fieldset>
+
+        </fields>
+    </config>
+</extension>

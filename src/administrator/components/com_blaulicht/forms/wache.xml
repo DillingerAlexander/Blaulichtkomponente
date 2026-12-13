@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<form>
+    <fieldset name="details">
+
+        <field
+            name="name"
+            type="text"
+            label="COM_BLAULICHT_WACHE_FIELD_NAME_LABEL"
+            required="true"
+            maxlength="100"
+            class="form-control"
+            filter="string"
+        />
+
+        <field
+            name="kurzname"
+            type="text"
+            label="COM_BLAULICHT_WACHE_FIELD_KURZNAME_LABEL"
+            required="false"
+            maxlength="20"
+            class="form-control"
+            filter="string"
+        />
+
+        <field
+            name="lat"
+            type="number"
+            label="COM_BLAULICHT_WACHE_FIELD_LAT_LABEL"
+            description="COM_BLAULICHT_WACHE_FIELD_LAT_DESC"
+            required="false"
+            step="0.0000001"
+            min="-90"
+            max="90"
+            class="form-control"
+            filter="float"
+        />
+
+        <field
+            name="lng"
+            type="number"
+            label="COM_BLAULICHT_WACHE_FIELD_LNG_LABEL"
+            description="COM_BLAULICHT_WACHE_FIELD_LNG_DESC"
+            required="false"
+            step="0.0000001"
+            min="-180"
+            max="180"
+            class="form-control"
+            filter="float"
+        />
+
+        <field
+            name="ordering"
+            type="number"
+            label="JFIELD_ORDERING_LABEL"
+            required="false"
+            class="form-control"
+            filter="int"
+            default="0"
+        />
+
+        <field
+            name="state"
+            type="list"
+            label="JSTATUS"
+            required="false"
+            filter="int"
+            class="form-select"
+            default="1"
+        >
+            <option value="1">JPUBLISHED</option>
+            <option value="0">JUNPUBLISHED</option>
+        </field>
+
+        <field
+            name="id"
+            type="hidden"
+            filter="int"
+        />
+
+    </fieldset>
+</form>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metadata>
+    <layout title="COM_BLAULICHT_MENU_EINSATZ_TITLE">
+        <message><![CDATA[COM_BLAULICHT_MENU_EINSATZ_DESC]]></message>
+    </layout>
+
+    <fields name="params">
+
+        <fieldset name="basic" label="COM_BLAULICHT_MENU_FIELDSET_BASIC">
+
+            <field
+                name="id"
+                type="number"
+                label="COM_BLAULICHT_MENU_PARAM_EINSATZ_ID_LABEL"
+                description="COM_BLAULICHT_MENU_PARAM_EINSATZ_ID_DESC"
+                default="0"
+                min="0"
+                step="1"
+                class="form-control"
+                filter="integer"
+            />
+
+        </fieldset>
+
+    </fields>
+</metadata>

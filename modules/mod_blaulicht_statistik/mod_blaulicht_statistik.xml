@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="module" client="site" method="upgrade">
+    <name>MOD_BLAULICHT_STATISTIK</name>
+    <author>Alexander Dillinger</author>
+    <authorEmail>info@blaulichtkomponente.de</authorEmail>
+    <authorUrl>https://www.blaulichtkomponente.de</authorUrl>
+    <copyright>Copyright (C) 2026 Alexander Dillinger. All rights reserved.</copyright>
+    <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+    <creationDate>2026-03</creationDate>
+    <version>1.0.0</version>
+    <description>MOD_BLAULICHT_STATISTIK_DESC</description>
+    <php_minimum>8.2</php_minimum>
+    <targetplatform name="joomla" version="5.*"/>
+    <targetplatform name="joomla" version="6.*"/>
+
+    <namespace path="src">Blaulicht\Module\BlaulichtStatistik</namespace>
+
+    <files>
+        <filename module="mod_blaulicht_statistik">mod_blaulicht_statistik.php</filename>
+        <folder>src</folder>
+        <folder>tmpl</folder>
+        <folder>language</folder>
+    </files>
+
+    <languages>
+        <language tag="de-DE">language/de-DE/de-DE.mod_blaulicht_statistik.ini</language>
+    </languages>
+
+    <config>
+        <fields name="params">
+
+            <fieldset name="basic">
+
+                <field
+                    name="zeitraum"
+                    type="list"
+                    label="MOD_BLAULICHT_STATISTIK_ZEITRAUM_LABEL"
+                    description="MOD_BLAULICHT_STATISTIK_ZEITRAUM_DESC"
+                    default="jahr"
+                    class="form-select"
+                >
+                    <option value="jahr">MOD_BLAULICHT_STATISTIK_ZEITRAUM_JAHR</option>
+                    <option value="gesamt">MOD_BLAULICHT_STATISTIK_ZEITRAUM_GESAMT</option>
+                </field>
+
+                <field
+                    name="vergleich_jahre"
+                    type="number"
+                    label="MOD_BLAULICHT_STATISTIK_VERGLEICH_JAHRE_LABEL"
+                    description="MOD_BLAULICHT_STATISTIK_VERGLEICH_JAHRE_DESC"
+                    default="1"
+                    min="0"
+                    max="10"
+                    step="1"
+                    filter="integer"
+                    class="form-control"
+                />
+
+                <field
+                    name="einsatzarten_anzeigen"
+                    type="radio"
+                    label="MOD_BLAULICHT_STATISTIK_EINSATZARTEN_LABEL"
+                    description="MOD_BLAULICHT_STATISTIK_EINSATZARTEN_DESC"
+                    default="1"
+                    class="btn-group btn-group-yesno"
+                >
+                    <option value="1">JYES</option>
+                    <option value="0">JNO</option>
+                </field>
+
+                <field
+                    name="max_einsatzarten"
+                    type="number"
+                    label="MOD_BLAULICHT_STATISTIK_MAX_ARTEN_LABEL"
+                    description="MOD_BLAULICHT_STATISTIK_MAX_ARTEN_DESC"
+                    default="5"
+                    min="1"
+                    max="20"
+                    step="1"
+                    filter="integer"
+                    class="form-control"
+                />
+
+                <field
+                    name="einsatzart_id"
+                    type="sql"
+                    label="MOD_BLAULICHT_STATISTIK_EINSATZART_LABEL"
+                    description="MOD_BLAULICHT_STATISTIK_EINSATZART_DESC"
+                    query="SELECT id, name FROM #__blaulicht_einsatzarten WHERE state = 1 ORDER BY ordering ASC"
+                    key_field="id"
+                    value_field="name"
+                    default="0"
+                    class="form-select"
+                >
+                    <option value="0">MOD_BLAULICHT_STATISTIK_ALLE</option>
+                </field>
+
+            </fieldset>
+
+        </fields>
+    </config>
+</extension>

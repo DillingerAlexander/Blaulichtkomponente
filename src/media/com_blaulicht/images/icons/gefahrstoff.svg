@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="currentColor">
+  <!-- GHS-Raute (Gefahrgut-Diamant) -->
+  <path d="M32 4 L60 32 L32 60 L4 32 Z" fill="none" stroke="currentColor" stroke-width="4"/>
+  <!-- Ausrufezeichen innen -->
+  <rect x="29" y="16" width="6" height="22" rx="3"/>
+  <circle cx="32" cy="46" r="4"/>
+</svg>

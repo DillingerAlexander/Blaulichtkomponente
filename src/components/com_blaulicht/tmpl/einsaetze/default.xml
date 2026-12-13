@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metadata>
+    <layout title="COM_BLAULICHT_MENU_EINSAETZE_TITLE">
+        <message><![CDATA[COM_BLAULICHT_MENU_EINSAETZE_DESC]]></message>
+    </layout>
+
+    <fields name="params">
+
+        <fieldset name="basic" label="COM_BLAULICHT_MENU_FIELDSET_BASIC">
+
+            <field
+                name="default_year"
+                type="number"
+                label="COM_BLAULICHT_MENU_PARAM_YEAR_LABEL"
+                description="COM_BLAULICHT_MENU_PARAM_YEAR_DESC"
+                default="0"
+                min="0"
+                max="2099"
+                step="1"
+                class="form-control"
+                filter="integer"
+            />
+
+            <field
+                name="limit"
+                type="number"
+                label="COM_BLAULICHT_MENU_PARAM_LIMIT_LABEL"
+                description="COM_BLAULICHT_MENU_PARAM_LIMIT_DESC"
+                default="20"
+                min="5"
+                max="200"
+                step="5"
+                class="form-control"
+                filter="integer"
+            />
+
+        </fieldset>
+
+    </fields>
+</metadata>

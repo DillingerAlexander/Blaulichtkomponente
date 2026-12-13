@@ -1,0 +1,1 @@
+-- com_blaulicht 1.3.0 — In install.mysql.utf8.sql konsolidiert (url in fahrzeuge)

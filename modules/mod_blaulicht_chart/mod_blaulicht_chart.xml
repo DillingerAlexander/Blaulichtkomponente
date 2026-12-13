@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="module" client="site" method="upgrade">
+    <name>MOD_BLAULICHT_CHART</name>
+    <author>Alexander Dillinger</author>
+    <authorEmail>info@blaulichtkomponente.de</authorEmail>
+    <authorUrl>https://www.blaulichtkomponente.de</authorUrl>
+    <copyright>Copyright (C) 2026 Alexander Dillinger. All rights reserved.</copyright>
+    <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+    <creationDate>2026-04</creationDate>
+    <version>1.0.0</version>
+    <description>MOD_BLAULICHT_CHART_DESC</description>
+    <php_minimum>8.2</php_minimum>
+    <targetplatform name="joomla" version="5.*"/>
+    <targetplatform name="joomla" version="6.*"/>
+
+    <namespace path="src">Blaulicht\Module\BlaulichtChart</namespace>
+
+    <files>
+        <filename module="mod_blaulicht_chart">mod_blaulicht_chart.php</filename>
+        <folder>src</folder>
+        <folder>tmpl</folder>
+        <folder>language</folder>
+    </files>
+
+    <languages>
+        <language tag="de-DE">language/de-DE/de-DE.mod_blaulicht_chart.ini</language>
+    </languages>
+
+    <config>
+        <fields name="params">
+
+            <fieldset name="basic">
+
+                <field
+                    name="jahr_offset"
+                    type="list"
+                    label="MOD_BLAULICHT_CHART_JAHR_LABEL"
+                    description="MOD_BLAULICHT_CHART_JAHR_DESC"
+                    default="0"
+                    class="form-select"
+                >
+                    <option value="0">MOD_BLAULICHT_CHART_JAHR_AKTUELL</option>
+                    <option value="1">MOD_BLAULICHT_CHART_JAHR_LETZTES</option>
+                    <option value="2">MOD_BLAULICHT_CHART_JAHR_VOR2</option>
+                    <option value="3">MOD_BLAULICHT_CHART_JAHR_VOR3</option>
+                    <option value="4">MOD_BLAULICHT_CHART_JAHR_VOR4</option>
+                    <option value="5">MOD_BLAULICHT_CHART_JAHR_VOR5</option>
+                </field>
+
+                <field
+                    name="link_itemid"
+                    type="menuitem"
+                    label="MOD_BLAULICHT_CHART_LINK_LABEL"
+                    description="MOD_BLAULICHT_CHART_LINK_DESC"
+                    default=""
+                    class="form-select"
+                />
+
+                <field
+                    name="chart_hoehe"
+                    type="number"
+                    label="MOD_BLAULICHT_CHART_HOEHE_LABEL"
+                    description="MOD_BLAULICHT_CHART_HOEHE_DESC"
+                    default="280"
+                    min="150"
+                    max="600"
+                    step="10"
+                    filter="integer"
+                    class="form-control"
+                />
+
+                <field
+                    name="legende_anzeigen"
+                    type="radio"
+                    label="MOD_BLAULICHT_CHART_LEGENDE_LABEL"
+                    description="MOD_BLAULICHT_CHART_LEGENDE_DESC"
+                    default="1"
+                    class="btn-group btn-group-yesno"
+                >
+                    <option value="1">JYES</option>
+                    <option value="0">JNO</option>
+                </field>
+
+            </fieldset>
+
+        </fields>
+    </config>
+</extension>

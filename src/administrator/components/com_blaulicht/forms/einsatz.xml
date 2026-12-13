@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<form>
+    <!-- Hauptfelder -->
+    <fieldset name="details" label="COM_BLAULICHT_EINSATZ_FIELDSET_DETAILS">
+
+        <field
+            name="titel"
+            type="text"
+            label="COM_BLAULICHT_EINSATZ_FIELD_TITEL_LABEL"
+            description="COM_BLAULICHT_EINSATZ_FIELD_TITEL_DESC"
+            required="true"
+            maxlength="255"
+            class="form-control"
+            filter="string"
+        />
+
+        <field
+            name="datum_alarm"
+            type="calendar"
+            label="COM_BLAULICHT_EINSATZ_FIELD_DATUM_ALARM_LABEL"
+            description="COM_BLAULICHT_EINSATZ_FIELD_DATUM_ALARM_DESC"
+            required="true"
+            format="%Y-%m-%d %H:%M:%S"
+            filter="datetime"
+            class="form-control"
+            showtime="true"
+            size="22"
+        />
+
+        <field
+            name="datum_ende"
+            type="calendar"
+            label="COM_BLAULICHT_EINSATZ_FIELD_DATUM_ENDE_LABEL"
+            description="COM_BLAULICHT_EINSATZ_FIELD_DATUM_ENDE_DESC"
+            required="false"
+            format="%Y-%m-%d %H:%M:%S"
+            filter="datetime"
+            class="form-control"
+            showtime="true"
+            size="22"
+        />
+
+        <field
+            name="einsatzart_id"
+            type="sql"
+            label="COM_BLAULICHT_EINSATZ_FIELD_EINSATZART_LABEL"
+            description="COM_BLAULICHT_EINSATZ_FIELD_EINSATZART_DESC"
+            query="SELECT id, name FROM #__blaulicht_einsatzarten WHERE state = 1 ORDER BY name ASC"
+            key_field="id"
+            value_field="name"
+            header="COM_BLAULICHT_EINSATZ_FIELD_EINSATZART_SELECT"
+            required="false"
+            class="form-select"
+            filter="int"
+        />
+
+        <field
+            name="kategorie_id"
+            type="sql"
+            label="COM_BLAULICHT_EINSATZ_FIELD_KATEGORIE_LABEL"
+            description="COM_BLAULICHT_EINSATZ_FIELD_KATEGORIE_DESC"
+            query="SELECT id, name FROM #__blaulicht_kategorien WHERE state = 1 ORDER BY name ASC"
+            key_field="id"
+            value_field="name"
+            header="COM_BLAULICHT_EINSATZ_FIELD_KATEGORIE_SELECT"
+            required="false"
+            class="form-select"
+            filter="int"
+        />
+
+        <field
+            name="alarmierungsart_id"
+            type="sql"
+            label="COM_BLAULICHT_EINSATZ_FIELD_ALARMIERUNGSART_LABEL"
+            description="COM_BLAULICHT_EINSATZ_FIELD_ALARMIERUNGSART_DESC"
+            query="SELECT id, name FROM #__blaulicht_alarmierungsarten WHERE state = 1 ORDER BY name ASC"
+            key_field="id"
+            value_field="name"
+            header="COM_BLAULICHT_EINSATZ_FIELD_ALARMIERUNGSART_SELECT"
+            required="false"
+            class="form-select"
+            filter="int"
+        />
+
+        <field
+            name="einsatzort"
+            type="text"
+            label="COM_BLAULICHT_EINSATZ_FIELD_EINSATZORT_LABEL"
+            description="COM_BLAULICHT_EINSATZ_FIELD_EINSATZORT_DESC"
+            required="false"
+            maxlength="500"
+            class="form-control"
+            filter="string"
+        />
+
+        <field
+            name="lat"
+            type="number"
+            label="COM_BLAULICHT_EINSATZ_FIELD_LAT_LABEL"
+            description="COM_BLAULICHT_EINSATZ_FIELD_LAT_DESC"
+            required="false"
+            step="0.0000001"
+            min="-90"
+            max="90"
+            class="form-control"
+            filter="float"
+        />
+
+        <field
+            name="lng"
+            type="number"
+            label="COM_BLAULICHT_EINSATZ_FIELD_LNG_LABEL"
+            description="COM_BLAULICHT_EINSATZ_FIELD_LNG_DESC"
+            required="false"
+            step="0.0000001"
+            min="-180"
+            max="180"
+            class="form-control"
+            filter="float"
+        />
+
+        <field
+            name="einsatzleiter"
+            type="text"
+            label="COM_BLAULICHT_EINSATZ_FIELD_EINSATZLEITER_LABEL"
+            description="COM_BLAULICHT_EINSATZ_FIELD_EINSATZLEITER_DESC"
+            required="false"
+            maxlength="255"
+            class="form-control"
+            filter="string"
+        />
+
+    </fieldset>
+
+    <!-- Beschreibung / Bericht -->
+    <fieldset name="beschreibung" label="COM_BLAULICHT_EINSATZ_FIELDSET_BESCHREIBUNG">
+
+        <field
+            name="beschreibung"
+            type="editor"
+            label="COM_BLAULICHT_EINSATZ_FIELD_BESCHREIBUNG_LABEL"
+            description="COM_BLAULICHT_EINSATZ_FIELD_BESCHREIBUNG_DESC"
+            required="false"
+            filter="safehtml"
+            buttons="true"
+            hide="readmore,pagebreak"
+            class="form-control"
+        />
+
+    </fieldset>
+
+    <!-- Veröffentlichung -->
+    <fieldset name="publishing" label="JGLOBAL_FIELDSET_PUBLISHING">
+
+        <field
+            name="state"
+            type="list"
+            label="JSTATUS"
+            description="COM_BLAULICHT_EINSATZ_FIELD_STATE_DESC"
+            required="false"
+            filter="int"
+            class="form-select"
+        >
+            <option value="1">JPUBLISHED</option>
+            <option value="0">JUNPUBLISHED</option>
+            <option value="2">JARCHIVED</option>
+            <option value="-2">JTRASHED</option>
+        </field>
+
+        <field
+            name="id"
+            type="hidden"
+            filter="int"
+        />
+
+        <field
+            name="created"
+            type="calendar"
+            label="JGLOBAL_FIELD_CREATED_LABEL"
+            description="JGLOBAL_FIELD_CREATED_DESC"
+            required="false"
+            format="%Y-%m-%d %H:%M:%S"
+            filter="datetime"
+            class="form-control"
+            readonly="true"
+            disabled="true"
+            showtime="true"
+            size="22"
+        />
+
+        <field
+            name="created_by"
+            type="hidden"
+            filter="int"
+        />
+
+    </fieldset>
+</form>

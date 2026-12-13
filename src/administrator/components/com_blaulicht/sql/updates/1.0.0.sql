@@ -1,0 +1,1 @@
+-- com_blaulicht 1.0.0 — Initial schema (handled by install.mysql.utf8.sql)

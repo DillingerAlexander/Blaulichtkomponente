@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" width="200" height="160">
+
+  <!-- Icon: rounded square background -->
+  <rect x="60" y="0" width="80" height="80" rx="16" fill="#1a1a2e"/>
+
+  <!-- "B" in blue -->
+  <text x="66" y="58"
+        font-family="'Inter', 'Segoe UI', Arial, sans-serif"
+        font-weight="800"
+        font-size="52"
+        fill="#1E6FD9">B</text>
+
+  <!-- "L" in red -->
+  <text x="101" y="58"
+        font-family="'Inter', 'Segoe UI', Arial, sans-serif"
+        font-weight="800"
+        font-size="52"
+        fill="#D42B2B">L</text>
+
+  <!-- Thin bottom accent in icon -->
+  <rect x="70" y="66" width="60" height="2" rx="1" fill="#ffffff" opacity="0.12"/>
+
+  <!-- BLAU in blue, LICHT in red -->
+  <text x="100" y="118"
+        text-anchor="middle"
+        font-family="'Inter', 'Segoe UI', Arial, sans-serif"
+        font-weight="800"
+        font-size="32"
+        letter-spacing="-1">
+    <tspan fill="#1E6FD9">BLAU</tspan><tspan fill="#D42B2B">LICHT</tspan>
+  </text>
+
+  <!-- Divider -->
+  <rect x="20" y="124" width="160" height="1" fill="#e5e7eb"/>
+
+  <!-- Subtitle -->
+  <text x="100" y="140"
+        text-anchor="middle"
+        font-family="'Inter', 'Segoe UI', Arial, sans-serif"
+        font-weight="300"
+        font-size="9"
+        letter-spacing="3"
+        fill="#9ca3af">KOMPONENTE FÜR JOOMLA</text>
+</svg>

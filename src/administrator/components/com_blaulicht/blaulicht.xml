@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="component" method="upgrade">
+    <name>COM_BLAULICHT</name>
+    <author>Alexander Dillinger</author>
+    <authorEmail>info@blaulichtkomponente.de</authorEmail>
+    <authorUrl>https://www.blaulichtkomponente.de</authorUrl>
+    <copyright>Copyright (C) 2026 Alexander Dillinger. All rights reserved.</copyright>
+    <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+    <creationDate>2026-03</creationDate>
+    <version>1.0.2</version>
+    <description>COM_BLAULICHT_XML_DESCRIPTION</description>
+    <php_minimum>8.2</php_minimum>
+    <namespace path="src">Blaulicht\Component\Blaulicht</namespace>
+
+    <!-- Frontend-Dateien -->
+    <files folder="components/com_blaulicht">
+        <folder>language</folder>
+        <folder>services</folder>
+        <folder>src</folder>
+        <folder>tmpl</folder>
+    </files>
+
+    <!-- Media-Dateien -->
+    <media folder="media/com_blaulicht" destination="com_blaulicht">
+        <folder>images</folder>
+    </media>
+    <languages folder="components/com_blaulicht/language">
+        <language tag="de-DE">de-DE/com_blaulicht.ini</language>
+        <language tag="en-GB">en-GB/com_blaulicht.ini</language>
+    </languages>
+
+    <!-- Backend-Dateien -->
+    <administration>
+        <menu link="option=com_blaulicht" img="class:blaulicht">COM_BLAULICHT</menu>
+        <submenu>
+            <menu link="option=com_blaulicht&amp;view=dashboard">COM_BLAULICHT_MENU_DASHBOARD</menu>
+            <menu link="option=com_blaulicht&amp;view=einsaetze">COM_BLAULICHT_MENU_EINSAETZE</menu>
+            <menu link="option=com_blaulicht&amp;view=fahrzeuge">COM_BLAULICHT_MENU_FAHRZEUGE</menu>
+            <menu link="option=com_blaulicht&amp;view=einsatzarten">COM_BLAULICHT_MENU_EINSATZARTEN</menu>
+            <menu link="option=com_blaulicht&amp;view=alarmierungsarten">COM_BLAULICHT_MENU_ALARMIERUNGSARTEN</menu>
+            <menu link="option=com_blaulicht&amp;view=kategorien">COM_BLAULICHT_MENU_KATEGORIEN</menu>
+            <menu link="option=com_blaulicht&amp;view=wachen">COM_BLAULICHT_MENU_WACHEN</menu>
+            <menu link="option=com_blaulicht&amp;view=migration">COM_BLAULICHT_MENU_MIGRATION</menu>
+            <menu link="option=com_blaulicht&amp;view=ffagent">COM_BLAULICHT_MENU_FFAGENT</menu>
+        </submenu>
+        <files folder="administrator/components/com_blaulicht">
+            <filename>access.xml</filename>
+            <filename>blaulicht.xml</filename>
+            <filename>config.xml</filename>
+            <folder>forms</folder>
+            <folder>language</folder>
+            <folder>services</folder>
+            <folder>sql</folder>
+            <folder>src</folder>
+            <folder>tmpl</folder>
+        </files>
+        <languages folder="administrator/components/com_blaulicht/language">
+            <language tag="de-DE">de-DE/com_blaulicht.ini</language>
+            <language tag="de-DE">de-DE/com_blaulicht.sys.ini</language>
+            <language tag="en-GB">en-GB/com_blaulicht.ini</language>
+            <language tag="en-GB">en-GB/com_blaulicht.sys.ini</language>
+        </languages>
+    </administration>
+
+    <!-- API-Dateien -->
+    <api>
+        <files folder="api/components/com_blaulicht">
+            <folder>services</folder>
+        </files>
+    </api>
+
+    <!-- Datenbank -->
+    <install>
+        <sql>
+            <file driver="mysql" charset="utf8">sql/install.mysql.utf8.sql</file>
+        </sql>
+    </install>
+    <uninstall>
+        <sql>
+            <file driver="mysql" charset="utf8">sql/uninstall.mysql.utf8.sql</file>
+        </sql>
+    </uninstall>
+    <update>
+        <schemas>
+            <schemapath type="mysql">sql/updates/</schemapath>
+        </schemas>
+    </update>
+
+    <targetplatform name="joomla" version="5.*"/>
+    <targetplatform name="joomla" version="6.*"/>
+
+    <updateservers>
+        <server type="extension" priority="1" name="Blaulicht Updates">
+            https://blaulichtkomponente.de/index.php?option=com_ars&amp;view=update&amp;task=stream&amp;format=xml&amp;id=1
+        </server>
+    </updateservers>
+
+    <config>
+        <fields name="params">
+            <fieldset name="map" label="COM_BLAULICHT_CONFIG_FIELDSET_MAP">
+
+                <field
+                    name="map_provider"
+                    type="list"
+                    label="COM_BLAULICHT_CONFIG_MAP_PROVIDER_LABEL"
+                    description="COM_BLAULICHT_CONFIG_MAP_PROVIDER_DESC"
+                    default="osm"
+                    class="form-select"
+                >
+                    <option value="osm">COM_BLAULICHT_CONFIG_MAP_PROVIDER_OSM</option>
+                    <option value="google">COM_BLAULICHT_CONFIG_MAP_PROVIDER_GOOGLE</option>
+                </field>
+
+                <field
+                    name="googlemaps_api_key"
+                    type="text"
+                    label="COM_BLAULICHT_CONFIG_GOOGLEMAPS_KEY_LABEL"
+                    description="COM_BLAULICHT_CONFIG_GOOGLEMAPS_KEY_DESC"
+                    default=""
+                    class="form-control"
+                    filter="string"
+                />
+
+            </fieldset>
+
+            <fieldset name="station" label="COM_BLAULICHT_CONFIG_FIELDSET_STATION">
+
+                <field
+                    name="station_name"
+                    type="text"
+                    label="COM_BLAULICHT_CONFIG_STATION_NAME_LABEL"
+                    description="COM_BLAULICHT_CONFIG_STATION_NAME_DESC"
+                    default=""
+                    maxlength="100"
+                    class="form-control"
+                    filter="string"
+                />
+
+                <field
+                    name="station_lat"
+                    type="number"
+                    label="COM_BLAULICHT_CONFIG_STATION_LAT_LABEL"
+                    description="COM_BLAULICHT_CONFIG_STATION_LAT_DESC"
+                    default=""
+                    step="0.0000001"
+                    min="-90"
+                    max="90"
+                    class="form-control"
+                    filter="float"
+                />
+
+                <field
+                    name="station_lng"
+                    type="number"
+                    label="COM_BLAULICHT_CONFIG_STATION_LNG_LABEL"
+                    description="COM_BLAULICHT_CONFIG_STATION_LNG_DESC"
+                    default=""
+                    step="0.0000001"
+                    min="-180"
+                    max="180"
+                    class="form-control"
+                    filter="float"
+                />
+
+                <field
+                    name="station_marker_color"
+                    type="color"
+                    label="COM_BLAULICHT_CONFIG_STATION_COLOR_LABEL"
+                    description="COM_BLAULICHT_CONFIG_STATION_COLOR_DESC"
+                    default="#0000cc"
+                    class="form-control"
+                    filter="string"
+                />
+
+            </fieldset>
+        </fields>
+    </config>
+</extension>

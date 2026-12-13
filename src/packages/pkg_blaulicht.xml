@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="package" method="upgrade">
+    <name>pkg_blaulicht</name>
+    <packagename>blaulicht</packagename>
+    <author>Alexander Dillinger</author>
+    <authorEmail>info@blaulichtkomponente.de</authorEmail>
+    <authorUrl>https://www.blaulichtkomponente.de</authorUrl>
+    <copyright>Copyright (C) 2026 Alexander Dillinger. All rights reserved.</copyright>
+    <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+    <creationDate>2026-03</creationDate>
+    <version>1.0.2</version>
+    <description>Einsatzberichts-Komponente für Joomla 5/6. Verwaltet und veröffentlicht Einsatzberichte für Feuerwehr, THW, Rettungsdienst und weitere Hilfsorganisationen. Enthält com_blaulicht, mod_blaulicht_last und mod_blaulicht_statistik.</description>
+    <php_minimum>8.2</php_minimum>
+    <targetplatform name="joomla" version="5.*"/>
+    <targetplatform name="joomla" version="6.*"/>
+
+    <files>
+        <file type="component" id="com_blaulicht">com_blaulicht.zip</file>
+        <file type="module"    id="mod_blaulicht_last"       client="site">mod_blaulicht_last.zip</file>
+        <file type="module"    id="mod_blaulicht_statistik"  client="site">mod_blaulicht_statistik.zip</file>
+    </files>
+
+    <updateservers>
+        <server type="extension" priority="1" name="Blaulicht Package Updates">
+            https://www.blaulichtkomponente.de/updates/pkg_blaulicht.xml
+        </server>
+    </updateservers>
+</extension>

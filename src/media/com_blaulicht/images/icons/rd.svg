@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="currentColor">
+  <!-- Stern des Lebens -->
+  <path d="M32 4 L36 18 L50 18 L39 27 L43 41 L32 32 L21 41 L25 27 L14 18 L28 18 Z" opacity="0.15"/>
+  <!-- Kreuz -->
+  <rect x="24" y="8"  width="16" height="48" rx="4"/>
+  <rect x="8"  y="24" width="48" height="16" rx="4"/>
+  <!-- Kreis (Stern des Lebens Andeutung) -->
+  <circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" stroke-width="3" opacity="0.3"/>
+</svg>
