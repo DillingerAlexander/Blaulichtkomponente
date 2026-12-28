@@ -41,6 +41,31 @@
                 filter="string"
             />
 
+            <field
+                name="karte_anzeigen"
+                type="radio"
+                label="COM_BLAULICHT_CONFIG_KARTE_ANZEIGEN_LABEL"
+                description="COM_BLAULICHT_CONFIG_KARTE_ANZEIGEN_DESC"
+                default="1"
+                class="btn-group btn-group-yesno"
+            >
+                <option value="1">JYES</option>
+                <option value="0">JNO</option>
+            </field>
+
+            <field
+                name="karte_zustimmung"
+                type="radio"
+                label="COM_BLAULICHT_CONFIG_KARTE_ZUSTIMMUNG_LABEL"
+                description="COM_BLAULICHT_CONFIG_KARTE_ZUSTIMMUNG_DESC"
+                default="1"
+                class="btn-group btn-group-yesno"
+                showon="karte_anzeigen:1"
+            >
+                <option value="1">JYES</option>
+                <option value="0">JNO</option>
+            </field>
+
         </fieldset>
 
         <fieldset name="station" label="COM_BLAULICHT_CONFIG_FIELDSET_STATION">

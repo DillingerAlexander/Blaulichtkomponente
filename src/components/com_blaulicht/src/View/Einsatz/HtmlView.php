@@ -40,6 +40,11 @@ class HtmlView extends BaseHtmlView
 
         $this->document->setTitle($this->item->titel);
 
+        $wa = $this->document->getWebAssetManager();
+        $wa->getRegistry()->addExtensionRegistryFile('com_blaulicht');
+        $wa->useStyle('com_blaulicht.frontend')
+           ->useScript('com_blaulicht.karte');
+
         parent::display($tpl);
     }
 }

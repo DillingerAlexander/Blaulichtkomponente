@@ -18,6 +18,19 @@
       "attributes": {
         "defer": true
       }
+    },
+    {
+      "name": "com_blaulicht.frontend",
+      "type": "style",
+      "uri": "com_blaulicht/frontend.css"
+    },
+    {
+      "name": "com_blaulicht.karte",
+      "type": "script",
+      "uri": "com_blaulicht/karte.js",
+      "attributes": {
+        "defer": true
+      }
     }
   ]
 }
