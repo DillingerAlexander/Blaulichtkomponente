@@ -24,6 +24,7 @@
     <!-- Media-Dateien -->
     <media folder="media/com_blaulicht" destination="com_blaulicht">
         <filename>joomla.asset.json</filename>
+        <folder>css</folder>
         <folder>images</folder>
         <folder>js</folder>
     </media>

@@ -30,6 +30,8 @@ $mapProvider     = $_cfg->map_provider               ?? $this->params->get('map_
 $googleKey       = $_cfg->googlemaps_api_key          ?? $this->params->get('googlemaps_api_key', '');
 $disclaimer      = trim((string) ($_cfg->disclaimer_text ?? $this->params->get('disclaimer_text', '')));
 $showAufrufe     = (bool) ($_cfg->detailansicht_aufrufe_anzeigen ?? $this->params->get('detailansicht_aufrufe_anzeigen', 0));
+$karteAnzeigen   = (bool) ($_cfg->karte_anzeigen   ?? $this->params->get('karte_anzeigen', 1));
+$karteZustimmung = (bool) ($_cfg->karte_zustimmung ?? $this->params->get('karte_zustimmung', 1));
 
 $listUrl = Route::_('index.php?option=com_blaulicht&view=einsaetze');
 $prevUrl  = $item->prev_id ? Route::_('index.php?option=com_blaulicht&view=einsatz&id=' . $item->prev_id) : null;
@@ -40,8 +42,11 @@ $datumObj = !empty($item->datum_alarm) ? new \DateTime($item->datum_alarm) : nul
 $datumStr = $datumObj ? $datumObj->format('d.m.Y') : '';
 $zeitStr  = $datumObj ? $datumObj->format('H:i') . ' Uhr' : '';
 
-if ($lat !== 0.0 && $lng !== 0.0) {
+$mapAnbieter = 'OpenStreetMap';
+
+if ($karteAnzeigen && $lat !== 0.0 && $lng !== 0.0) {
     if ($mapProvider === 'google' && $googleKey !== '') {
+        $mapAnbieter = 'Google Maps';
         $mapSrc = 'https://www.google.com/maps/embed/v1/place'
             . '?key=' . urlencode($googleKey)
             . '&q=' . $lat . ',' . $lng . '&zoom=15';
@@ -111,13 +116,32 @@ if ($lat !== 0.0 && $lng !== 0.0) {
 
     <?php /* Karte */ ?>
     <?php if ($mapSrc) : ?>
-    <div class="mb-0">
+    <div class="blaulicht-karte mb-0">
+        <?php if ($karteZustimmung) : ?>
+        <?php // 2-Klick-Lösung: keine Verbindung zum Kartenanbieter vor dem Klick (media/com_blaulicht/js/karte.js) ?>
+        <div class="blaulicht-karte__zustimmung border p-4 text-center bg-light"
+             data-blaulicht-karte
+             data-src="<?php echo htmlspecialchars($mapSrc, ENT_QUOTES, 'UTF-8'); ?>"
+             data-title="<?php echo htmlspecialchars(Text::_('COM_BLAULICHT_MAP_PREVIEW'), ENT_QUOTES, 'UTF-8'); ?>">
+            <p><?php echo htmlspecialchars(Text::sprintf('COM_BLAULICHT_MAP_CONSENT_TEXT', $mapAnbieter), ENT_QUOTES, 'UTF-8'); ?></p>
+            <button type="button" class="btn btn-primary" data-blaulicht-karte-laden>
+                <?php echo Text::_('COM_BLAULICHT_MAP_CONSENT_BUTTON'); ?>
+            </button>
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="blaulicht-karte-merken" data-blaulicht-karte-merken>
+                <label class="form-check-label small" for="blaulicht-karte-merken">
+                    <?php echo Text::_('COM_BLAULICHT_MAP_CONSENT_REMEMBER'); ?>
+                </label>
+            </div>
+        </div>
+        <?php else : ?>
         <iframe
-            src="<?php echo htmlspecialchars($mapSrc); ?>"
-            style="width:100%;height:380px;border:none;display:block"
+            class="blaulicht-karte__frame"
+            src="<?php echo htmlspecialchars($mapSrc, ENT_QUOTES, 'UTF-8'); ?>"
             loading="lazy"
-            title="<?php echo Text::_('COM_BLAULICHT_MAP_PREVIEW'); ?>"
+            title="<?php echo htmlspecialchars(Text::_('COM_BLAULICHT_MAP_PREVIEW'), ENT_QUOTES, 'UTF-8'); ?>"
         ></iframe>
+        <?php endif; ?>
     </div>
     <?php endif; ?>
 
