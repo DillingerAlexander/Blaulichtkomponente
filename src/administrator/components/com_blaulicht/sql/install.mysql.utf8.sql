@@ -109,7 +109,7 @@ CREATE TABLE IF NOT EXISTS `#__blaulicht_einsatz_bilder` (
     `id`           INT UNSIGNED  NOT NULL AUTO_INCREMENT,
     `einsatz_id`   INT UNSIGNED  NOT NULL,
     `dateiname`    VARCHAR(255)  NOT NULL DEFAULT '',
-    `beschreibung` VARCHAR(255)  DEFAULT NULL,
+    `beschreibung` TEXT          DEFAULT NULL,
     `ordering`     INT           NOT NULL DEFAULT 0,
     PRIMARY KEY (`id`),
     KEY `idx_einsatz` (`einsatz_id`)

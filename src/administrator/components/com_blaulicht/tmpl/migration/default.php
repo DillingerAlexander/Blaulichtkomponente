@@ -163,7 +163,7 @@ $labelMap = [
     <div class="alert alert-warning">
         <strong><?php echo Text::_('COM_BLAULICHT_MIGRATION_IMAGES_HINT_TITLE'); ?></strong><br>
         <?php echo Text::_('COM_BLAULICHT_MIGRATION_IMAGES_HINT_DESC'); ?><br>
-        <code>media/com_einsatzkomponente/einsatzbilder/{alte-id}/</code> &rarr; <code>images/com_blaulicht/einsatz_{neue-id}/</code>
+        <code>images/com_blaulicht/einsatz_{ID}/</code>
     </div>
     <?php endif; ?>
 <?php endif; ?>
@@ -217,20 +217,27 @@ $labelMap = [
                         </tr></thead>
                         <tbody>
                         <?php foreach ([
+                            ['eiko_einsatzberichte.id',                  'blaulicht_einsaetze.id'],
                             ['eiko_einsatzberichte.summary',             'blaulicht_einsaetze.titel (max. 255 Zeichen)'],
-                            ['eiko_einsatzberichte.desc',                'blaulicht_einsaetze.kurzbericht'],
+                            ['eiko_einsatzberichte.desc',                'blaulicht_einsaetze.beschreibung'],
+                            ['eiko_einsatzberichte.desc (gekürzt)',      'blaulicht_einsaetze.kurzbericht'],
                             ['eiko_einsatzberichte.date1',               'blaulicht_einsaetze.datum_alarm'],
                             ['eiko_einsatzberichte.date3',               'blaulicht_einsaetze.datum_ende'],
-                            ['eiko_einsatzberichte.tickerkat',           'blaulicht_einsaetze.einsatzart_id + kategorie_id'],
+                            ['eiko_einsatzberichte.data1',               'blaulicht_einsaetze.einsatzart_id'],
+                            ['eiko_einsatzberichte.tickerkat',           'blaulicht_einsaetze.kategorie_id + alarmstichwort'],
+                            ['eiko_einsatzberichte.image',               'blaulicht_einsatz_bilder (Titelbild)'],
                             ['eiko_einsatzberichte.alerting',            'blaulicht_einsaetze.alarmierungsart_id'],
                             ['eiko_einsatzberichte.address',             'blaulicht_einsaetze.einsatzort'],
                             ['eiko_einsatzberichte.gmap_report_lat/lng', 'blaulicht_einsaetze.lat / lng'],
                             ['eiko_einsatzberichte.boss',                'blaulicht_einsaetze.einsatzleiter'],
                             ['eiko_einsatzberichte.vehicles (CSV)',       'blaulicht_einsatz_fahrzeuge'],
                             ['eiko_einsatzberichte.auswahl_orga (CSV)',  'blaulicht_einsatz_wachen'],
-                            ['eiko_tickerkat.title (Format: Art > Stichwort)', 'blaulicht_einsatzarten + blaulicht_kategorien'],
+                            ['eiko_einsatzarten.title / marker',         'blaulicht_einsatzarten.name / farbe'],
+                            ['eiko_tickerkat.title',                     'blaulicht_kategorien.name'],
                             ['eiko_alarmierungsarten.title',             'blaulicht_alarmierungsarten.name'],
                             ['eiko_fahrzeuge.name',                      'blaulicht_fahrzeuge.name'],
+                            ['eiko_fahrzeuge.detail3 / detail4',         'blaulicht_fahrzeuge.funkrufname / baujahr'],
+                            ['eiko_fahrzeuge.link / image',              'blaulicht_fahrzeuge.url / bild'],
                             ['eiko_organisationen.name',                 'blaulicht_wachen.name'],
                             ['eiko_images.image',                        'blaulicht_einsatz_bilder.dateiname'],
                         ] as [$old, $new]) : ?>
@@ -280,9 +287,9 @@ $labelMap = [
                 <div class="card-body small">
                     <p><?php echo Text::_('COM_BLAULICHT_MIGRATION_IMAGES_DESC'); ?></p>
                     <p class="mb-1 fw-bold"><?php echo Text::_('COM_BLAULICHT_MIGRATION_IMAGES_OLD'); ?></p>
-                    <code class="d-block mb-2">media/com_einsatzkomponente/einsatzbilder/{alte-id}/</code>
+                    <code class="d-block mb-2">images/com_einsatzkomponente/einsatzbilder/</code>
                     <p class="mb-1 fw-bold"><?php echo Text::_('COM_BLAULICHT_MIGRATION_IMAGES_NEW'); ?></p>
-                    <code class="d-block">images/com_blaulicht/einsatz_{neue-id}/</code>
+                    <code class="d-block">images/com_blaulicht/einsatz_{ID}/</code>
                 </div>
             </div>
         </div>

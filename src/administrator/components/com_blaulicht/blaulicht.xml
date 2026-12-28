@@ -7,7 +7,7 @@
     <copyright>Copyright (C) 2026 Alexander Dillinger. All rights reserved.</copyright>
     <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
     <creationDate>2026-12</creationDate>
-    <version>1.0.3</version>
+    <version>1.0.4</version>
     <description>COM_BLAULICHT_XML_DESCRIPTION</description>
     <php_minimum>8.2</php_minimum>
     <namespace path="src">Blaulicht\Component\Blaulicht</namespace>
