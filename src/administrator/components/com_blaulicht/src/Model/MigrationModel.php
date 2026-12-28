@@ -15,8 +15,9 @@ namespace Blaulicht\Component\Blaulicht\Administrator\Model;
 
 defined('_JEXEC') or die;
 
+use Blaulicht\Component\Blaulicht\Administrator\Helper\EikoFeldMapper;
+use Blaulicht\Component\Blaulicht\Administrator\Helper\MigrationBilder;
 use Joomla\CMS\MVC\Model\BaseDatabaseModel;
-use Joomla\Database\ParameterType;
 
 /**
  * Migriert Daten von com_einsatzkomponente (#__eiko_*) nach com_blaulicht (#__blaulicht_*).
@@ -34,6 +35,24 @@ class MigrationModel extends BaseDatabaseModel
     private array $alarmstichwortMap = [];
     private array $kategorieMap      = [];
     private array $wacheMap          = [];
+
+    /** true: Einsatzarten aus eiko_einsatzarten (Feld data1), false: Altmodus aus tickerkat */
+    private bool $einsatzartenTabelle = false;
+
+    /** @var array<int, string> eiko_tickerkat: alte ID → Titel */
+    private array $tickerkatTitel = [];
+
+    /** @var array<int, string> neue Einsatzart-ID → Name */
+    private array $einsatzartNamen = [];
+
+    /** @var array<string, int> Einsatzart-Name (klein) → neue ID */
+    private array $einsatzartNachName = [];
+
+    /** @var array<string, int> "einsatzartId:stichwort" → neue Kategorie-ID */
+    private array $kategorieNachSchluessel = [];
+
+    /** @var array<int, array{0: int, 1: string}> neue Einsatz-ID → [alte ID, Titelbild-Pfad] */
+    private array $titelbilder = [];
 
     /** @var array<string, string> Gefundene Tabellen: Kurzname → voller DB-Name */
     private array $tables = [];
@@ -83,7 +102,7 @@ class MigrationModel extends BaseDatabaseModel
         // Welche Tabellen suchen wir?
         $needed = [
             'einsatzberichte'   => ['eiko_einsatzberichte'],
-            'einsatzarten'      => ['eiko_tickerkat', 'eiko_einsatzarten'],
+            'einsatzarten'      => ['eiko_einsatzarten', 'eiko_tickerkat'],
             'alarmierungsarten' => ['eiko_alarmierungsarten'],
             'fahrzeuge'         => ['eiko_fahrzeuge'],
             'organisationen'    => ['eiko_organisationen'],
@@ -203,11 +222,92 @@ class MigrationModel extends BaseDatabaseModel
         $this->log[] = 'Zieldaten geleert (saubere Migration).';
     }
 
+    /**
+     * Einsatzarten: In der Einsatzkomponente ist die Einsatzart (Feld data1)
+     * eine eigene Tabelle eiko_einsatzarten; eiko_tickerkat enthält die
+     * Einsatzkategorien (Alarmstichworte). Nur wenn eiko_einsatzarten fehlt,
+     * wird der Altmodus genutzt ("Einsatzart > Stichwort" aus tickerkat).
+     */
     private function migrateEinsatzarten(): void
+    {
+        if ($this->hasTable('eiko_tickerkat')) {
+            $rows = $this->getDatabase()->setQuery('SELECT * FROM `' . $this->tableName('eiko_tickerkat') . '`')->loadObjectList();
+            foreach ($rows as $row) {
+                $this->tickerkatTitel[(int) $row->id] = trim((string) ($row->title ?? ''));
+            }
+        }
+
+        if (!$this->hasTable('eiko_einsatzarten')) {
+            $this->migrateEinsatzartenAusTickerkat();
+            return;
+        }
+
+        $this->einsatzartenTabelle = true;
+        $rows = $this->getDatabase()->setQuery('SELECT * FROM `' . $this->tableName('eiko_einsatzarten') . '`')->loadObjectList();
+
+        foreach ($rows as $row) {
+            $neu = $this->legeEinsatzartAn(
+                (string) ($row->title ?? ''),
+                EikoFeldMapper::farbe((string) ($row->marker ?? '')),
+                (int) ($row->ordering ?? 0),
+                (int) ($row->state ?? 1)
+            );
+            $this->einsatzartMap[(int) $row->id] = $neu;
+        }
+
+        $this->counts['einsatzarten'] = count($this->einsatzartNamen);
+        $this->log[] = 'Einsatzarten: ' . count($this->einsatzartNamen) . ' aus eiko_einsatzarten übernommen.';
+    }
+
+    private function legeEinsatzartAn(string $name, string $farbe = '#cc0000', int $ordering = 0, int $state = 1): int
+    {
+        $name     = mb_substr(trim($name) !== '' ? trim($name) : 'Ohne Einsatzart', 0, 100);
+        $schluessel = mb_strtolower($name);
+
+        if (isset($this->einsatzartNachName[$schluessel])) {
+            return $this->einsatzartNachName[$schluessel];
+        }
+
+        $row = (object) ['name' => $name, 'farbe' => $farbe, 'icon' => '', 'ordering' => $ordering, 'state' => $state];
+        $this->getDatabase()->insertObject('#__blaulicht_einsatzarten', $row, 'id');
+
+        $id = (int) $row->id;
+        $this->einsatzartNachName[$schluessel] = $id;
+        $this->einsatzartNamen[$id]            = $name;
+
+        return $id;
+    }
+
+    /**
+     * Kategorie (Alarmstichwort) je Einsatzart anlegen, dedupliziert.
+     */
+    private function legeKategorieAn(int $einsatzartId, string $stichwort): ?int
+    {
+        $stichwort = mb_substr(trim($stichwort), 0, 100);
+
+        if ($stichwort === '') {
+            return null;
+        }
+
+        $schluessel = $einsatzartId . ':' . mb_strtolower($stichwort);
+
+        if (!isset($this->kategorieNachSchluessel[$schluessel])) {
+            $row = (object) ['name' => $stichwort, 'einsatzart_id' => $einsatzartId, 'ordering' => 0, 'state' => 1];
+            $this->getDatabase()->insertObject('#__blaulicht_kategorien', $row, 'id');
+            $this->kategorieNachSchluessel[$schluessel] = (int) $row->id;
+        }
+
+        return $this->kategorieNachSchluessel[$schluessel];
+    }
+
+    /**
+     * Altmodus für Installationen ohne eiko_einsatzarten.
+     */
+    private function migrateEinsatzartenAusTickerkat(): void
     {
         $db = $this->getDatabase();
 
-        $source = $this->hasTable('eiko_tickerkat') ? 'eiko_tickerkat' : 'eiko_einsatzarten';
+        $source = 'eiko_tickerkat';
         if (!$this->hasTable($source)) {
             $this->log[] = 'Einsatzarten: Keine Quelltabelle gefunden, übersprungen.';
             return;
@@ -245,6 +345,7 @@ class MigrationModel extends BaseDatabaseModel
                     ]));
                 $db->setQuery($q)->execute();
                 $nameToId[$einsatzartName] = (int) $db->insertid();
+                $this->einsatzartNamen[$nameToId[$einsatzartName]] = $einsatzartName;
                 $count++;
             }
 
@@ -324,17 +425,20 @@ class MigrationModel extends BaseDatabaseModel
         $count = 0;
 
         foreach ($rows as $row) {
-            $q = $db->getQuery(true)
-                ->insert($db->quoteName('#__blaulicht_fahrzeuge'))
-                ->columns([$db->quoteName('name'), $db->quoteName('kurzname'), $db->quoteName('ordering'), $db->quoteName('state')])
-                ->values(implode(',', [
-                    $db->quote((string) ($row->name ?? '')),
-                    $db->quote((string) ($row->kurzname ?? $row->shortname ?? '')),
-                    (int) ($row->ordering ?? 0),
-                    (int) ($row->state ?? 1),
-                ]));
-            $db->setQuery($q)->execute();
-            $this->fahrzeugMap[(int) $row->id] = (int) $db->insertid();
+            $details = EikoFeldMapper::fahrzeugDetails($row);
+
+            $neu = (object) [
+                'name'        => mb_substr((string) ($row->name ?? ''), 0, 100),
+                'kurzname'    => mb_substr((string) ($row->kurzname ?? $row->shortname ?? ''), 0, 20),
+                'funkrufname' => $details['funkrufname'] !== '' ? $details['funkrufname'] : null,
+                'baujahr'     => $details['baujahr'],
+                'bild'        => $details['bild'] !== '' ? $details['bild'] : null,
+                'url'         => $details['url'] !== '' ? $details['url'] : null,
+                'ordering'    => (int) ($row->ordering ?? 0),
+                'state'       => (int) ($row->state ?? 1),
+            ];
+            $db->insertObject('#__blaulicht_fahrzeuge', $neu, 'id');
+            $this->fahrzeugMap[(int) $row->id] = (int) $neu->id;
             $count++;
         }
 
@@ -353,63 +457,108 @@ class MigrationModel extends BaseDatabaseModel
         $rows = $db->setQuery('SELECT * FROM `' . $this->tableName('eiko_einsatzberichte') . '`')->loadObjectList();
         $count = 0;
 
-        foreach ($rows as $row) {
-            $tickerkatId    = (int) ($row->tickerkat ?? 0);
-            $einsatzartId   = $this->einsatzartMap[$tickerkatId] ?? null;
-            $kategorieId    = $this->kategorieMap[$tickerkatId] ?? null;
-            // Alarmierungsart: Feld heißt "alerting" in eiko_einsatzberichte
-            $alertingId     = (int) ($row->alerting ?? $row->alarmierungsart_id ?? 0);
-            $alarmierungId  = $this->alarmierungMap[$alertingId] ?? null;
-            $alarmstichwort = $this->alarmstichwortMap[$tickerkatId] ?? '';
-            // Titel: summary bevorzugen, Fallback auf Alarmstichwort, dann data1
-            $rawSummary = trim(strip_tags((string) ($row->summary ?? '')));
-            $titel = $rawSummary !== ''
-                ? mb_substr($rawSummary, 0, 255)
-                : ($alarmstichwort !== '' ? $alarmstichwort : mb_substr(strip_tags((string) ($row->data1 ?? '')), 0, 255));
-            $datumAlarm    = $this->parseDate((string) ($row->date1 ?? ''), true);
-            $datumEnde     = $this->parseDate((string) ($row->date3 ?? ''));
+        $fehler = 0;
 
-            $q = $db->getQuery(true)
-                ->insert($db->quoteName('#__blaulicht_einsaetze'))
-                ->columns([
-                    $db->quoteName('titel'), $db->quoteName('kurzbericht'), $db->quoteName('beschreibung'),
-                    $db->quoteName('datum_alarm'), $db->quoteName('datum_ende'),
-                    $db->quoteName('einsatzart_id'), $db->quoteName('kategorie_id'), $db->quoteName('alarmierungsart_id'),
-                    $db->quoteName('alarmstichwort'),
-                    $db->quoteName('einsatzort'), $db->quoteName('lat'), $db->quoteName('lng'),
-                    $db->quoteName('einsatzleiter'), $db->quoteName('state'),
-                    $db->quoteName('aufrufe'),
-                    $db->quoteName('created'), $db->quoteName('created_by'),
-                ])
-                ->values(implode(',', [
-                    $db->quote($titel),
-                    $db->quote((string) ($row->desc ?? '')),
-                    $db->quote(''),
-                    $db->quote($datumAlarm),
-                    $datumEnde ? $db->quote($datumEnde) : 'NULL',
-                    $einsatzartId ?? 'NULL',
-                    $kategorieId ?? 'NULL',
-                    $alarmierungId ?? 'NULL',
-                    $db->quote($alarmstichwort),
-                    $db->quote((string) ($row->address ?? '')),
-                    isset($row->gmap_report_latitude) && $row->gmap_report_latitude !== '' ? (float) $row->gmap_report_latitude : 'NULL',
-                    isset($row->gmap_report_longitude) && $row->gmap_report_longitude !== '' ? (float) $row->gmap_report_longitude : 'NULL',
-                    $db->quote((string) ($row->boss ?? '')),
-                    (int) ($row->state ?? 0),
-                    max(0, (int) ($row->counter ?? $row->aufrufe ?? 0)),
-                    $db->quote((string) ($row->createdate ?? date('Y-m-d H:i:s'))),
-                    (int) ($row->created_by ?? 0),
-                ]));
-            $db->setQuery($q)->execute();
-            $newId = (int) $db->insertid();
-            $this->einsatzMap[(int) $row->id] = $newId;
-            $this->linkFahrzeuge($newId, (string) ($row->vehicles ?? ''));
-            $this->linkWachen($newId, (string) ($row->auswahl_orga ?? ''));
+        foreach ($rows as $row) {
+            $alteId = (int) $row->id;
+
+            try {
+                [$einsatzartId, $kategorieId, $alarmstichwort] = $this->zuordnung($row);
+
+                // Alarmierungsart: Feld heißt "alerting" in eiko_einsatzberichte
+                $alertingId = (int) ($row->alerting ?? $row->alarmierungsart_id ?? 0);
+                $datumEnde  = $this->parseDate((string) ($row->date3 ?? ''));
+                $desc       = (string) ($row->desc ?? '');
+
+                $neu = (object) [
+                    // Alte ID behalten: Bildordner, Links und Lesezeichen passen weiter (#3)
+                    'id'                 => $alteId,
+                    'titel'              => EikoFeldMapper::titel(
+                        (string) ($row->summary ?? ''),
+                        $alarmstichwort,
+                        $this->einsatzartNamen[$einsatzartId] ?? ''
+                    ),
+                    'kurzbericht'        => EikoFeldMapper::kurzbericht($desc),
+                    'beschreibung'       => $desc,
+                    'datum_alarm'        => $this->parseDate((string) ($row->date1 ?? ''), true),
+                    'datum_ende'         => $datumEnde !== '' ? $datumEnde : null,
+                    'einsatzart_id'      => $einsatzartId,
+                    'kategorie_id'       => $kategorieId,
+                    'alarmierungsart_id' => $this->alarmierungMap[$alertingId] ?? null,
+                    'alarmstichwort'     => mb_substr($alarmstichwort, 0, 100),
+                    'einsatzort'         => mb_substr((string) ($row->address ?? ''), 0, 255),
+                    'lat'                => $this->koordinate($row->gmap_report_latitude ?? null),
+                    'lng'                => $this->koordinate($row->gmap_report_longitude ?? null),
+                    'einsatzleiter'      => mb_substr((string) ($row->boss ?? ''), 0, 100),
+                    'state'              => (int) ($row->state ?? 0),
+                    'aufrufe'            => max(0, (int) ($row->counter ?? $row->aufrufe ?? 0)),
+                    'created'            => $this->parseDate((string) ($row->createdate ?? ''), true),
+                    'created_by'         => max(0, (int) ($row->created_by ?? 0)),
+                ];
+
+                $db->insertObject('#__blaulicht_einsaetze', $neu);
+            } catch (\Throwable $e) {
+                $fehler++;
+                $this->log[] = "[FEHLER] Einsatz ID {$alteId} übersprungen: " . $e->getMessage();
+                continue;
+            }
+
+            $this->einsatzMap[$alteId] = $alteId;
+
+            $titelbild = trim((string) ($row->image ?? ''));
+            if ($titelbild !== '') {
+                $this->titelbilder[$alteId] = [$alteId, $titelbild];
+            }
+
+            $this->linkFahrzeuge($alteId, (string) ($row->vehicles ?? ''));
+            $this->linkWachen($alteId, (string) ($row->auswahl_orga ?? ''));
             $count++;
         }
 
         $this->counts['einsaetze'] = $count;
-        $this->log[] = "Einsätze: {$count} migriert.";
+        $this->log[] = "Einsätze: {$count} migriert (IDs aus der Einsatzkomponente übernommen)"
+            . ($fehler > 0 ? ", {$fehler} mit Fehler übersprungen." : '.');
+    }
+
+    /**
+     * Ermittelt Einsatzart, Kategorie und Alarmstichwort eines Einsatzes.
+     *
+     * @return array{0: ?int, 1: ?int, 2: string}
+     */
+    private function zuordnung(object $row): array
+    {
+        $tickerkatId = (int) ($row->tickerkat ?? 0);
+
+        if (!$this->einsatzartenTabelle) {
+            return [
+                $this->einsatzartMap[$tickerkatId] ?? null,
+                $this->kategorieMap[$tickerkatId] ?? null,
+                $this->alarmstichwortMap[$tickerkatId] ?? '',
+            ];
+        }
+
+        // data1 ist die ID aus eiko_einsatzarten; ältere Daten enthalten teils den Namen
+        $data1        = trim((string) ($row->data1 ?? ''));
+        $einsatzartId = ctype_digit($data1)
+            ? ($this->einsatzartMap[(int) $data1] ?? null)
+            : ($data1 !== '' ? $this->legeEinsatzartAn(strip_tags($data1)) : null);
+
+        $stichwort = EikoFeldMapper::teileKategorie($this->tickerkatTitel[$tickerkatId] ?? '')[1];
+
+        $kategorieId = ($einsatzartId !== null && $stichwort !== '')
+            ? $this->legeKategorieAn($einsatzartId, $stichwort)
+            : null;
+
+        return [$einsatzartId, $kategorieId, $stichwort];
+    }
+
+    private function koordinate(mixed $wert): ?float
+    {
+        if ($wert === null || trim((string) $wert) === '' || !is_numeric($wert) || (float) $wert === 0.0) {
+            return null;
+        }
+
+        return (float) $wert;
     }
 
     private function linkFahrzeuge(int $newEinsatzId, string $vehiclesCsv): void
@@ -513,38 +662,41 @@ class MigrationModel extends BaseDatabaseModel
 
     private function migrateBilder(): void
     {
-        if (!$this->hasTable('eiko_images')) {
-            $this->log[] = 'Bilder: Tabelle nicht vorhanden, übersprungen.';
-            return;
+        @set_time_limit(0);
+
+        $bilder = new MigrationBilder($this->getDatabase());
+
+        // Titelbild (eiko_einsatzberichte.image) als erstes Bild (#24)
+        foreach ($this->titelbilder as $einsatzId => [$alteId, $pfad]) {
+            $bilder->uebernehmen($einsatzId, $alteId, $pfad, '', 0);
         }
 
-        $db   = $this->getDatabase();
-        $rows = $db->setQuery('SELECT * FROM `' . $this->tableName('eiko_images') . '` ORDER BY report_id, ordering')->loadObjectList();
-        $count = 0;
+        if ($this->hasTable('eiko_images')) {
+            $rows = $this->getDatabase()
+                ->setQuery('SELECT * FROM `' . $this->tableName('eiko_images') . '` ORDER BY report_id, ordering')
+                ->loadObjectList();
 
-        foreach ($rows as $row) {
-            $newEinsatzId = $this->einsatzMap[(int) ($row->report_id ?? 0)] ?? null;
-            if ($newEinsatzId === null) continue;
+            foreach ($rows as $row) {
+                $alteId    = (int) ($row->report_id ?? 0);
+                $einsatzId = $this->einsatzMap[$alteId] ?? null;
 
-            $dateiname = basename((string) ($row->image ?? ''));
-            if ($dateiname === '') continue;
+                if ($einsatzId === null) {
+                    continue;
+                }
 
-            $db->setQuery(
-                $db->getQuery(true)
-                    ->insert($db->quoteName('#__blaulicht_einsatz_bilder'))
-                    ->columns([$db->quoteName('einsatz_id'), $db->quoteName('dateiname'), $db->quoteName('beschreibung'), $db->quoteName('ordering')])
-                    ->values(implode(',', [
-                        $newEinsatzId,
-                        $db->quote($dateiname),
-                        $db->quote((string) ($row->comment ?? '')),
-                        (int) ($row->ordering ?? 0),
-                    ]))
-            )->execute();
-            $count++;
+                // +1, damit das Titelbild vorne bleibt; doppelte Dateien werden übersprungen
+                $bilder->uebernehmen($einsatzId, $alteId, (string) ($row->image ?? ''), (string) ($row->comment ?? ''), (int) ($row->ordering ?? 0) + 1);
+            }
         }
 
-        $this->counts['bilder'] = $count;
-        $this->log[] = "Bilder: {$count} migriert. Dateien bitte manuell per FTP kopieren.";
+        $this->counts['bilder'] = $bilder->kopiert + $bilder->fehlend;
+        $this->log[] = "Bilder: {$bilder->kopiert} kopiert (Originale bleiben erhalten).";
+
+        if ($bilder->fehlend > 0) {
+            $this->log[] = "[HINWEIS] {$bilder->fehlend} Bilddateien nicht gefunden. Bitte manuell nach images/com_blaulicht/einsatz_{ID}/ kopieren, z. B.: "
+                . implode(', ', array_slice($bilder->fehlendListe, 0, 10))
+                . ($bilder->fehlend > 10 ? ' …' : '');
+        }
     }
 
     private function parseDate(string $date, bool $required = false): string
